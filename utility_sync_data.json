@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-04T16:58:08.844Z",
-  "updatedBy": "comp",
+  "updatedAt": "2026-12-04T17:14:07.936Z",
+  "updatedBy": "admin",
   "users": [
     {
       "username": "admin",
@@ -56,55 +56,55 @@
   "data": {
     "COMPRESSOR": [
       {
-        "id": 1796403482857,
+        "id": 1796404210966,
         "date": "2026-12-04",
         "submittedBy": "comp",
-        "submittedAt": "2026-12-04T16:58:02.857Z",
+        "submittedAt": "2026-12-04T17:10:10.966Z",
         "readings": {
           "comp1": {
             "total": 5,
-            "load": 2,
-            "kwh": 6
+            "load": 5,
+            "kwh": 5
           },
           "comp2": {
             "total": 5,
-            "load": 3,
+            "load": 2,
             "kwh": 8
           },
           "comp3": {
-            "total": 27,
-            "load": 7,
+            "total": 6,
+            "load": 3,
             "kwh": 2
           },
           "comp4": {
-            "total": 9,
-            "load": 5,
-            "kwh": 15
+            "total": 2,
+            "load": 6,
+            "kwh": 9
           },
           "comp5": {
-            "total": 3,
-            "load": 7,
-            "kwh": 6
+            "total": 2,
+            "load": 5,
+            "kwh": 5
           },
           "comp6": {
-            "total": 1,
-            "load": 6,
-            "kwh": 2
+            "total": 5,
+            "load": 5,
+            "kwh": 6
           },
           "comp7": {
             "total": 5,
-            "load": 5,
-            "kwh": 15
+            "load": 6,
+            "kwh": 6
           },
           "comp8": {
-            "total": 3,
-            "load": 3,
-            "kwh": 10
+            "total": 6,
+            "load": 5,
+            "kwh": 5
           },
           "comp9": {
-            "total": 32,
-            "load": 55,
-            "kwh": 25
+            "total": 5,
+            "load": 6,
+            "kwh": 5
           }
         }
       }
