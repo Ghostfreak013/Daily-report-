@@ -1,0 +1,1242 @@
+Here is the complete, updated index.html with the HTTP 409 Conflict fix (no-cache GET + automatic cloud/local data merge) already built in:
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Utility Daily Report App</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #273449;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --success: #10b981;
+      --danger: #ef4444;
+      --warning: #f59e0b;
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 40px; }
+    .hidden { display: none !important; }
+
+    /* Login Screen */
+    .login-wrap {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .login-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 24px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    }
+    .brand {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #2563eb, #0ea5e9);
+      font-size: 24px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+    .brand h1 { font-size: 20px; font-weight: 700; }
+    .brand p { font-size: 13px; color: var(--muted); margin-top: 4px; }
+
+    /* Form Controls */
+    .form-group { margin-bottom: 14px; }
+    label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.4px; }
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--primary); }
+    textarea { min-height: 76px; resize: vertical; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 11px 16px;
+      border: none;
+      border-radius: 9px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, opacity 0.15s;
+    }
+    .btn-block { width: 100%; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
+    .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 7px; }
+
+    /* Collapsible Default Credentials */
+    details.creds-box {
+      margin-top: 18px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    details.creds-box summary {
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      color: #93c5fd;
+      list-style: none;
+    }
+    .cred-list { margin-top: 10px; display: flex; flex-direction: column; gap: 8px; }
+    .cred-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg);
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+    }
+    .cred-item strong { color: #fff; }
+    .cred-item span { color: var(--muted); display: block; font-size: 11px; }
+
+    /* App Header & Tabs */
+    header.topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(15, 23, 42, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .user-meta h2 { font-size: 15px; font-weight: 700; }
+    .user-meta p { font-size: 12px; color: var(--muted); }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 12px 16px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      -webkit-overflow-scrolling: touch;
+    }
+    .tab-btn {
+      white-space: nowrap;
+      padding: 8px 14px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    /* Main Content */
+    .container { max-width: 900px; margin: 16px auto; padding: 0 14px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    .card-title { font-size: 16px; font-weight: 700; margin-bottom: 4px; }
+    .card-sub { font-size: 12px; color: var(--muted); margin-bottom: 16px; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    @media (max-width: 600px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+
+    .comp-row {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+    .comp-row h4 { font-size: 13px; font-weight: 700; margin-bottom: 8px; color: #bfdbfe; }
+
+    .total-banner {
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      color: #6ee7b7;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      margin: 12px 0 16px;
+    }
+
+    /* Table & Recent Logs */
+    .table-wrap { overflow-x: auto; margin-top: 10px; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    th, td { padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { color: var(--muted); font-weight: 600; background: var(--surface-2); }
+
+    .perm-grid { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+    .perm-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .perm-chip input { width: auto; margin: 0; }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      border: 1px solid var(--primary);
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+      z-index: 100;
+      max-width: 92vw;
+      text-align: center;
+    }
+    .toast.error { border-color: var(--danger); background: #450a0a; }
+    .toast.success { border-color: var(--success); background: #064e3b; }
+
+    .actions-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .user-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+    .user-card-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; gap: 8px; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+
+  <!-- LOGIN VIEW -->
+  <div id="loginView" class="login-wrap">
+    <div class="login-card">
+      <div class="brand">
+        <div class="brand-badge">U</div>
+        <h1>Utility Daily Report</h1>
+        <p>Password-Protected Plant Data & Sync Portal</p>
+      </div>
+
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="loginUser">Username</label>
+          <input id="loginUser" type="text" placeholder="Enter username" autocomplete="username" required />
+        </div>
+        <div class="form-group">
+          <label for="loginPass">Password</label>
+          <input id="loginPass" type="password" placeholder="Enter password" autocomplete="current-password" required />
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Sign In</button>
+      </form>
+
+      <details class="creds-box">
+        <summary>Default Login Credentials (Tap to view / auto-fill)</summary>
+        <div class="cred-list" id="defaultCredsList"></div>
+      </details>
+    </div>
+  </div>
+
+  <!-- MAIN APP VIEW -->
+  <div id="appView" class="hidden">
+    <header class="topbar">
+      <div class="user-meta">
+        <h2 id="headerUser">Utility Daily Report</h2>
+        <p id="headerRole">Logged in</p>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button class="btn btn-outline btn-sm" id="btnQuickSync" title="Sync with GitHub">Sync</button>
+        <button class="btn btn-danger btn-sm" id="btnLogout">Logout</button>
+      </div>
+    </header>
+
+    <nav class="tabs" id="tabBar"></nav>
+
+    <main class="container">
+      <!-- 1. COMPRESSOR TAB -->
+      <section id="sec-COMPRESSOR" class="tab-sec hidden">
+        <div class="card">
+          <div class="card-title">Compressor Daily Log</div>
+          <div class="card-sub">Sheet: COMPRESSOR (Starts at Row 4) &bull; Future dates blocked</div>
+          <div class="form-group">
+            <label for="compDate">Report Date</label>
+            <input type="date" id="compDate" />
+          </div>
+          <div id="compInputsContainer"></div>
+          <button class="btn btn-primary btn-block" onclick="submitCompressor()">Submit Compressor Data</button>
+        </div>
+        <div class="card">
+          <div class="card-title">Recent Compressor Submissions</div>
+          <div class="table-wrap" id="recent-COMPRESSOR"></div>
+        </div>
+      </section>
+
+      <!-- 2. TSG TAB -->
+      <section id="sec-TSG" class="tab-sec hidden">
+        <div class="card">
+          <div class="card-title">TSG Daily Log</div>
+          <div class="card-sub">Sheet: TSG (Starts at Row 4)</div>
+          <div class="grid-2">
+            <div class="form-group">
+              <label for="tsgDate">Report Date</label>
+              <input type="date" id="tsgDate" />
+            </div>
+            <div class="form-group">
+              <label for="tsgSteam">Steam Generation (Ton / Kg)</label>
+              <input type="number" step="any" id="tsgSteam" placeholder="e.g. 1250" />
+            </div>
+            <div class="form-group">
+              <label for="tsgPressure">Operating Pressure (Bar)</label>
+              <input type="number" step="any" id="tsgPressure" placeholder="Optional" />
+            </div>
+            <div class="form-group">
+              <label for="tsgRemarks">Remarks</label>
+              <input type="text" id="tsgRemarks" placeholder="Optional notes" />
+            </div>
+          </div>
+          <button class="btn btn-primary btn-block" onclick="submitTSG()">Submit TSG Data</button>
+        </div>
+        <div class="card">
+          <div class="card-title">Recent TSG Submissions</div>
+          <div class="table-wrap" id="recent-TSG"></div>
+        </div>
+      </section>
+
+      <!-- 3. TFH HUSK TAB -->
+      <section id="sec-TFH_HUSK" class="tab-sec hidden">
+        <div class="card">
+          <div class="card-title">TFH Husk Consumption Log</div>
+          <div class="card-sub">Sheet: TFH HUSK (Starts at Row 4)</div>
+          <div class="form-group">
+            <label for="tfhDate">Report Date</label>
+            <input type="date" id="tfhDate" />
+          </div>
+          <div class="grid-2">
+            <div class="form-group">
+              <label for="tfh1">TFH 1 Husk (Kg)</label>
+              <input type="number" step="any" id="tfh1" class="tfh-in" placeholder="0" />
+            </div>
+            <div class="form-group">
+              <label for="tfh2">TFH 2 Husk (Kg)</label>
+              <input type="number" step="any" id="tfh2" class="tfh-in" placeholder="0" />
+            </div>
+            <div class="form-group">
+              <label for="tfh3">TFH 3 Husk (Kg)</label>
+              <input type="number" step="any" id="tfh3" class="tfh-in" placeholder="0" />
+            </div>
+            <div class="form-group">
+              <label for="tfh4">TFH 4 Husk (Kg)</label>
+              <input type="number" step="any" id="tfh4" class="tfh-in" placeholder="0" />
+            </div>
+          </div>
+          <div class="total-banner">
+            <span>Total TFH Husk Consumption</span>
+            <span id="tfhTotalDisplay">0 Kg</span>
+          </div>
+          <button class="btn btn-primary btn-block" onclick="submitTFH()">Submit TFH Husk Data</button>
+        </div>
+        <div class="card">
+          <div class="card-title">Recent TFH Husk Submissions</div>
+          <div class="table-wrap" id="recent-TFH_HUSK"></div>
+        </div>
+      </section>
+
+      <!-- 4. CONSUMABLE TAB -->
+      <section id="sec-CONSUMABLE" class="tab-sec hidden">
+        <div class="card">
+          <div class="card-title">Consumables Stock Movement</div>
+          <div class="card-sub">Sheet: CONSUMABLE (Starts at Row 6)</div>
+          <div class="form-group">
+            <label for="consDate">Report Date</label>
+            <input type="date" id="consDate" />
+          </div>
+          <div id="consInputsContainer"></div>
+          <button class="btn btn-primary btn-block" onclick="submitConsumable()">Submit Consumable Data</button>
+        </div>
+        <div class="card">
+          <div class="card-title">Recent Consumable Submissions</div>
+          <div class="table-wrap" id="recent-CONSUMABLE"></div>
+        </div>
+      </section>
+
+      <!-- 5. WORK & BRAKEDOWN TAB -->
+      <section id="sec-WORK_BREAKDOWN" class="tab-sec hidden">
+        <div class="card">
+          <div class="card-title">Work & Breakdown Log</div>
+          <div class="card-sub">Sheet: WORK & BRAKEDOWN (Starts at Row 3)</div>
+          <div class="grid-2">
+            <div class="form-group">
+              <label for="bdDate">Report Date</label>
+              <input type="date" id="bdDate" />
+            </div>
+            <div class="form-group">
+              <label for="bdEquip">Equipment / Area</label>
+              <select id="bdEquip">
+                <option value="COMPRESSOR">COMPRESSOR</option>
+                <option value="COOLING TOWER">COOLING TOWER</option>
+                <option value="CHILLER">CHILLER</option>
+                <option value="TFH / TSG">TFH / TSG</option>
+                <option value="CRANES & HOIST">CRANES & HOIST</option>
+                <option value="AIR WASHER / AHU / HVAC">AIR WASHER / AHU / HVAC</option>
+                <option value="FIRE PUMP HOUSE">FIRE PUMP HOUSE</option>
+                <option value="OTHER">OTHER</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="bdDesc">Work / Breakdown Description</label>
+            <textarea id="bdDesc" placeholder="Describe the issue or maintenance work performed"></textarea>
+          </div>
+          <div class="form-group">
+            <label for="bdReason">Root Cause / Reason</label>
+            <input type="text" id="bdReason" placeholder="e.g. Bearing failure, seal leakage" />
+          </div>
+          <div class="grid-2">
+            <div class="form-group">
+              <label for="bdDowntime">Downtime (Hours)</label>
+              <input type="number" step="any" id="bdDowntime" placeholder="e.g. 2.5" />
+            </div>
+            <div class="form-group">
+              <label for="bdStatus">Status</label>
+              <select id="bdStatus">
+                <option value="OPEN">OPEN</option>
+                <option value="IN PROGRESS">IN PROGRESS</option>
+                <option value="CLOSED">CLOSED</option>
+              </select>
+            </div>
+          </div>
+          <button class="btn btn-primary btn-block" onclick="submitBreakdown()">Submit Breakdown Entry</button>
+        </div>
+        <div class="card">
+          <div class="card-title">Recent Work & Breakdown Logs</div>
+          <div class="table-wrap" id="recent-WORK_BREAKDOWN"></div>
+        </div>
+      </section>
+
+      <!-- 6. ADMIN PANEL -->
+      <section id="sec-ADMIN" class="tab-sec hidden">
+        <div class="card">
+          <div class="card-title">User & Sheet Authority Management</div>
+          <div class="card-sub">Grant or revoke access per sheet in real time. Changes apply immediately.</div>
+          <div id="adminUsersList"></div>
+
+          <hr style="border:none; border-top:1px solid var(--border); margin:16px 0;" />
+          <h4 style="font-size:14px; margin-bottom:10px;">Add New Operator</h4>
+          <div class="grid-3">
+            <div class="form-group">
+              <label for="newUsername">Username</label>
+              <input id="newUsername" type="text" placeholder="e.g. rahul" />
+            </div>
+            <div class="form-group">
+              <label for="newDisplayName">Full Name</label>
+              <input id="newDisplayName" type="text" placeholder="e.g. Rahul Kumar" />
+            </div>
+            <div class="form-group">
+              <label for="newPassword">Password</label>
+              <input id="newPassword" type="text" placeholder="e.g. pass123" />
+            </div>
+          </div>
+          <div class="perm-grid" id="newUserPerms"></div>
+          <button class="btn btn-success btn-sm" style="margin-top:8px;" onclick="addNewUser()">+ Create User</button>
+        </div>
+
+        <div class="card">
+          <div class="card-title">GitHub Cloud Sync (Excel Bridge)</div>
+          <div class="card-sub">Push/Pull users & daily logs to GitHub so Utility Daily Report Master_v2.0.xlsm can sync automatically.</div>
+          <div class="grid-2">
+            <div class="form-group">
+              <label for="ghOwner">GitHub Username / Owner</label>
+              <input id="ghOwner" type="text" placeholder="e.g. Ghostfreak013" />
+            </div>
+            <div class="form-group">
+              <label for="ghRepo">Repository Name</label>
+              <input id="ghRepo" type="text" placeholder="Daily-report-" />
+            </div>
+            <div class="form-group">
+              <label for="ghBranch">Branch</label>
+              <input id="ghBranch" type="text" value="main" />
+            </div>
+            <div class="form-group">
+              <label for="ghPath">JSON File Path</label>
+              <input id="ghPath" type="text" value="utility_sync_data.json" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="ghToken">GitHub Personal Access Token (repo scope)</label>
+            <input id="ghToken" type="password" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx" />
+          </div>
+          <div class="actions-row">
+            <button class="btn btn-outline btn-sm" onclick="saveGitHubConfig()">Save Config</button>
+            <button class="btn btn-primary btn-sm" onclick="pushToGitHub()">Push to GitHub</button>
+            <button class="btn btn-success btn-sm" onclick="pullFromGitHub()">Pull from GitHub</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Offline Export for Utility Daily Report Master_v2.0.xlsm</div>
+          <div class="card-sub">Download JSON or CSV files to import directly into your Excel workbook.</div>
+          <div class="actions-row">
+            <button class="btn btn-primary btn-sm" onclick="exportJSON()">Download utility_sync_data.json</button>
+            <button class="btn btn-outline btn-sm" onclick="exportCSV('COMPRESSOR')">Compressor CSV</button>
+            <button class="btn btn-outline btn-sm" onclick="exportCSV('TSG')">TSG CSV</button>
+            <button class="btn btn-outline btn-sm" onclick="exportCSV('TFH_HUSK')">TFH Husk CSV</button>
+            <button class="btn btn-outline btn-sm" onclick="exportCSV('CONSUMABLE')">Consumable CSV</button>
+            <button class="btn btn-outline btn-sm" onclick="exportCSV('WORK_BREAKDOWN')">Breakdown CSV</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    const SHEETS = [
+      { id: "COMPRESSOR", label: "COMPRESSOR" },
+      { id: "TSG", label: "TSG" },
+      { id: "TFH_HUSK", label: "TFH HUSK" },
+      { id: "CONSUMABLE", label: "CONSUMABLE" },
+      { id: "WORK_BREAKDOWN", label: "WORK & BRAKEDOWN" }
+    ];
+
+    const COMPRESSORS = [
+      "Compressor 1 (Mark)",
+      "Compressor 2 (Calender 2)",
+      "Compressor 3 (Calender 4)",
+      "Compressor 4 (Fabric)",
+      "Compressor 5 (Calender 5)",
+      "Compressor 6 (Boreas)",
+      "Compressor 7 (Laminator 9)",
+      "Compressor 8 (Tape Plant)",
+      "Compressor 9 (Dispatch)"
+    ];
+
+    const CONSUMABLES = ["Husk", "Oil", "Salt", "Coal", "Sand"];
+
+    const DEFAULT_USERS = [
+      { username: "admin", password: "admin123", name: "Plant Utility In-charge", isAdmin: true, permissions: ["COMPRESSOR","TSG","TFH_HUSK","CONSUMABLE","WORK_BREAKDOWN"] },
+      { username: "comp", password: "comp123", name: "Compressor Operator", isAdmin: false, permissions: ["COMPRESSOR"] },
+      { username: "tfh", password: "tfh123", name: "TFH / TSG Operator", isAdmin: false, permissions: ["TFH_HUSK","TSG"] },
+      { username: "store", password: "store123", name: "Consumable Storekeeper", isAdmin: false, permissions: ["CONSUMABLE"] },
+      { username: "maint", password: "maint123", name: "Maintenance Technician", isAdmin: false, permissions: ["WORK_BREAKDOWN"] }
+    ];
+
+    const STORAGE_KEYS = {
+      USERS: "udr_users_v1",
+      DATA: "udr_data_v1",
+      GH: "udr_github_cfg_v1",
+      SESSION: "udr_session_v1"
+    };
+
+    let state = {
+      users: [],
+      data: { COMPRESSOR: [], TSG: [], TFH_HUSK: [], CONSUMABLE: [], WORK_BREAKDOWN: [] },
+      gh: { owner: "Ghostfreak013", repo: "Daily-report-", branch: "main", path: "utility_sync_data.json", token: "" },
+      currentUser: null,
+      activeTab: null
+    };
+
+    function todayISO() {
+      const d = new Date();
+      const offset = d.getTimezoneOffset();
+      const local = new Date(d.getTime() - offset * 60000);
+      return local.toISOString().split("T")[0];
+    }
+
+    function showToast(msg, type = "success") {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.className = "toast " + type;
+      el.classList.remove("hidden");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.add("hidden"), 3200);
+    }
+
+    function loadState() {
+      try {
+        const u = JSON.parse(localStorage.getItem(STORAGE_KEYS.USERS));
+        state.users = Array.isArray(u) && u.length ? u : JSON.parse(JSON.stringify(DEFAULT_USERS));
+      } catch { state.users = JSON.parse(JSON.stringify(DEFAULT_USERS)); }
+
+      try {
+        const d = JSON.parse(localStorage.getItem(STORAGE_KEYS.DATA));
+        if (d && typeof d === "object") {
+          state.data = Object.assign({ COMPRESSOR: [], TSG: [], TFH_HUSK: [], CONSUMABLE: [], WORK_BREAKDOWN: [] }, d);
+        }
+      } catch {}
+
+      try {
+        const g = JSON.parse(localStorage.getItem(STORAGE_KEYS.GH));
+        if (g) state.gh = Object.assign(state.gh, g);
+      } catch {}
+
+      saveState();
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEYS.USERS, JSON.stringify(state.users));
+      localStorage.setItem(STORAGE_KEYS.DATA, JSON.stringify(state.data));
+      localStorage.setItem(STORAGE_KEYS.GH, JSON.stringify(state.gh));
+    }
+
+    function renderDefaultCreds() {
+      const list = document.getElementById("defaultCredsList");
+      list.innerHTML = DEFAULT_USERS.map(u => `
+        <div class="cred-item">
+          <div>
+            <strong>${u.username}</strong> / <code>${u.password}</code>
+            <span>${u.isAdmin ? "Full Admin + All 5 Sheets" : u.permissions.join(", ")}</span>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" onclick="fillLogin('${u.username}','${u.password}')">Fill</button>
+        </div>
+      `).join("");
+    }
+
+    function fillLogin(u, p) {
+      document.getElementById("loginUser").value = u;
+      document.getElementById("loginPass").value = p;
+    }
+
+    function buildDynamicForms() {
+      const cWrap = document.getElementById("compInputsContainer");
+      cWrap.innerHTML = COMPRESSORS.map((name, idx) => `
+        <div class="comp-row">
+          <h4>${name}</h4>
+          <div class="grid-3">
+            <div class="form-group" style="margin-bottom:0">
+              <label>Total Running Hrs</label>
+              <input type="number" step="any" id="c${idx+1}_total" placeholder="0" />
+            </div>
+            <div class="form-group" style="margin-bottom:0">
+              <label>On Load Hrs</label>
+              <input type="number" step="any" id="c${idx+1}_load" placeholder="0" />
+            </div>
+            <div class="form-group" style="margin-bottom:0">
+              <label>Energy Meter (kWh)</label>
+              <input type="number" step="any" id="c${idx+1}_kwh" placeholder="0" />
+            </div>
+          </div>
+        </div>
+      `).join("");
+
+      const consWrap = document.getElementById("consInputsContainer");
+      consWrap.innerHTML = CONSUMABLES.map(item => `
+        <div class="comp-row">
+          <h4>${item}</h4>
+          <div class="grid-2">
+            <div class="form-group" style="margin-bottom:0">
+              <label>Received</label>
+              <input type="number" step="any" id="cons_${item}_rec" placeholder="0" />
+            </div>
+            <div class="form-group" style="margin-bottom:0">
+              <label>Consumed</label>
+              <input type="number" step="any" id="cons_${item}_use" placeholder="0" />
+            </div>
+          </div>
+        </div>
+      `).join("");
+
+      document.getElementById("newUserPerms").innerHTML = SHEETS.map(s => `
+        <label class="perm-chip">
+          <input type="checkbox" value="${s.id}" class="new-user-perm" /> ${s.label}
+        </label>
+      `).join("");
+
+      const t = todayISO();
+      ["compDate","tsgDate","tfhDate","consDate","bdDate"].forEach(id => {
+        const el = document.getElementById(id);
+        el.value = t;
+        el.max = t;
+      });
+
+      document.querySelectorAll(".tfh-in").forEach(el => {
+        el.addEventListener("input", () => {
+          const sum = ["tfh1","tfh2","tfh3","tfh4"].reduce((acc, id) => acc + (parseFloat(document.getElementById(id).value) || 0), 0);
+          document.getElementById("tfhTotalDisplay").textContent = sum.toFixed(2).replace(/\.00$/,"") + " Kg";
+        });
+      });
+    }
+
+    function validateDate(dateStr) {
+      if (!dateStr) { showToast("Please select a valid report date.", "error"); return false; }
+      if (dateStr > todayISO()) { showToast("Future dates are blocked! Select today or a past date.", "error"); return false; }
+      return true;
+    }
+
+    function renderAppForUser() {
+      const user = state.currentUser;
+      document.getElementById("loginView").classList.add("hidden");
+      document.getElementById("appView").classList.remove("hidden");
+      document.getElementById("headerUser").textContent = user.name || user.username;
+      document.getElementById("headerRole").textContent = user.isAdmin ? "Role: Administrator" : "Authorized Operator (" + user.username + ")";
+
+      const allowedTabs = SHEETS.filter(s => user.isAdmin || user.permissions.includes(s.id));
+      if (user.isAdmin) allowedTabs.push({ id: "ADMIN", label: "Admin Panel" });
+
+      const tabBar = document.getElementById("tabBar");
+      tabBar.innerHTML = allowedTabs.map(t => `
+        <button class="tab-btn" id="tab-${t.id}" onclick="switchTab('${t.id}')">${t.label}</button>
+      `).join("");
+
+      if (allowedTabs.length === 0) {
+        showToast("No sheets assigned to your account. Contact Admin.", "error");
+        return;
+      }
+      switchTab(allowedTabs[0].id);
+      renderAllRecents();
+      if (user.isAdmin) {
+        renderAdminUsers();
+        loadGitHubConfigUI();
+      }
+    }
+
+    function switchTab(tabId) {
+      state.activeTab = tabId;
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      const btn = document.getElementById("tab-" + tabId);
+      if (btn) btn.classList.add("active");
+
+      document.querySelectorAll(".tab-sec").forEach(s => s.classList.add("hidden"));
+      const sec = document.getElementById("sec-" + tabId);
+      if (sec) sec.classList.remove("hidden");
+    }
+
+    function submitCompressor() {
+      const date = document.getElementById("compDate").value;
+      if (!validateDate(date)) return;
+      const readings = {};
+      let filled = 0;
+      COMPRESSORS.forEach((name, idx) => {
+        const t = document.getElementById(`c${idx+1}_total`).value.trim();
+        const l = document.getElementById(`c${idx+1}_load`).value.trim();
+        const k = document.getElementById(`c${idx+1}_kwh`).value.trim();
+        if (t !== "" || l !== "" || k !== "") filled++;
+        readings["comp" + (idx + 1)] = { total: t === "" ? "" : Number(t), load: l === "" ? "" : Number(l), kwh: k === "" ? "" : Number(k) };
+      });
+      if (filled === 0) { showToast("Enter at least one compressor reading before submitting.", "error"); return; }
+
+      state.data.COMPRESSOR.unshift({
+        id: Date.now(),
+        date,
+        submittedBy: state.currentUser.username,
+        submittedAt: new Date().toISOString(),
+        readings
+      });
+      saveState();
+      renderRecent("COMPRESSOR");
+      COMPRESSORS.forEach((_, idx) => {
+        document.getElementById(`c${idx+1}_total`).value = "";
+        document.getElementById(`c${idx+1}_load`).value = "";
+        document.getElementById(`c${idx+1}_kwh`).value = "";
+      });
+      showToast("Compressor data saved for " + date + "!");
+    }
+
+    function submitTSG() {
+      const date = document.getElementById("tsgDate").value;
+      if (!validateDate(date)) return;
+      const steam = document.getElementById("tsgSteam").value.trim();
+      const pressure = document.getElementById("tsgPressure").value.trim();
+      const remarks = document.getElementById("tsgRemarks").value.trim();
+      if (steam === "" && pressure === "" && remarks === "") { showToast("Enter TSG data before submitting.", "error"); return; }
+
+      state.data.TSG.unshift({
+        id: Date.now(),
+        date,
+        steam: steam === "" ? "" : Number(steam),
+        pressure: pressure === "" ? "" : Number(pressure),
+        remarks,
+        submittedBy: state.currentUser.username,
+        submittedAt: new Date().toISOString()
+      });
+      saveState();
+      renderRecent("TSG");
+      document.getElementById("tsgSteam").value = "";
+      document.getElementById("tsgPressure").value = "";
+      document.getElementById("tsgRemarks").value = "";
+      showToast("TSG data saved for " + date + "!");
+    }
+
+    function submitTFH() {
+      const date = document.getElementById("tfhDate").value;
+      if (!validateDate(date)) return;
+      const vals = ["tfh1","tfh2","tfh3","tfh4"].map(id => document.getElementById(id).value.trim());
+      if (vals.every(v => v === "")) { showToast("Enter at least one TFH husk value.", "error"); return; }
+      const nums = vals.map(v => v === "" ? 0 : Number(v));
+      const total = nums.reduce((a, b) => a + b, 0);
+
+      state.data.TFH_HUSK.unshift({
+        id: Date.now(),
+        date,
+        tfh1: vals[0] === "" ? "" : nums[0],
+        tfh2: vals[1] === "" ? "" : nums[1],
+        tfh3: vals[2] === "" ? "" : nums[2],
+        tfh4: vals[3] === "" ? "" : nums[3],
+        total,
+        submittedBy: state.currentUser.username,
+        submittedAt: new Date().toISOString()
+      });
+      saveState();
+      renderRecent("TFH_HUSK");
+      ["tfh1","tfh2","tfh3","tfh4"].forEach(id => document.getElementById(id).value = "");
+      document.getElementById("tfhTotalDisplay").textContent = "0 Kg";
+      showToast("TFH Husk data saved for " + date + "!");
+    }
+
+    function submitConsumable() {
+      const date = document.getElementById("consDate").value;
+      if (!validateDate(date)) return;
+      const items = {};
+      let filled = 0;
+      CONSUMABLES.forEach(name => {
+        const rec = document.getElementById(`cons_${name}_rec`).value.trim();
+        const use = document.getElementById(`cons_${name}_use`).value.trim();
+        if (rec !== "" || use !== "") filled++;
+        items[name] = { received: rec === "" ? "" : Number(rec), consumed: use === "" ? "" : Number(use) };
+      });
+      if (filled === 0) { showToast("Enter at least one consumable value.", "error"); return; }
+
+      state.data.CONSUMABLE.unshift({
+        id: Date.now(),
+        date,
+        items,
+        submittedBy: state.currentUser.username,
+        submittedAt: new Date().toISOString()
+      });
+      saveState();
+      renderRecent("CONSUMABLE");
+      CONSUMABLES.forEach(name => {
+        document.getElementById(`cons_${name}_rec`).value = "";
+        document.getElementById(`cons_${name}_use`).value = "";
+      });
+      showToast("Consumable data saved for " + date + "!");
+    }
+
+    function submitBreakdown() {
+      const date = document.getElementById("bdDate").value;
+      if (!validateDate(date)) return;
+      const equipment = document.getElementById("bdEquip").value;
+      const description = document.getElementById("bdDesc").value.trim();
+      const reason = document.getElementById("bdReason").value.trim();
+      const downtime = document.getElementById("bdDowntime").value.trim();
+      const status = document.getElementById("bdStatus").value;
+      if (!description) { showToast("Please enter a breakdown / work description.", "error"); return; }
+
+      state.data.WORK_BREAKDOWN.unshift({
+        id: Date.now(),
+        date,
+        equipment,
+        description,
+        reason,
+        downtime: downtime === "" ? 0 : Number(downtime),
+        status,
+        submittedBy: state.currentUser.username,
+        submittedAt: new Date().toISOString()
+      });
+      saveState();
+      renderRecent("WORK_BREAKDOWN");
+      document.getElementById("bdDesc").value = "";
+      document.getElementById("bdReason").value = "";
+      document.getElementById("bdDowntime").value = "";
+      showToast("Breakdown log saved for " + date + "!");
+    }
+
+    function deleteRecord(sheetId, recId) {
+      if (!state.currentUser?.isAdmin) return;
+      state.data[sheetId] = state.data[sheetId].filter(r => r.id !== recId);
+      saveState();
+      renderRecent(sheetId);
+      showToast("Record deleted.");
+    }
+
+    function renderAllRecents() {
+      SHEETS.forEach(s => renderRecent(s.id));
+    }
+
+    function renderRecent(sheetId) {
+      const wrap = document.getElementById("recent-" + sheetId);
+      const rows = (state.data[sheetId] || []).slice(0, 10);
+      if (!rows.length) {
+        wrap.innerHTML = `<p style="color:var(--muted); font-size:12px;">No submissions logged yet.</p>`;
+        return;
+      }
+      const isAdmin = state.currentUser?.isAdmin;
+      let html = `<table><thead><tr><th>Date</th><th>Summary</th><th>By</th>${isAdmin ? "<th>Action</th>" : ""}</tr></thead><tbody>`;
+      rows.forEach(r => {
+        let summary = "";
+        if (sheetId === "COMPRESSOR") {
+          const count = Object.values(r.readings || {}).filter(x => x.total !== "" || x.load !== "" || x.kwh !== "").length;
+          summary = `${count} compressor(s) logged`;
+        } else if (sheetId === "TSG") {
+          summary = `Steam: ${r.steam || "-"} | Press: ${r.pressure || "-"}`;
+        } else if (sheetId === "TFH_HUSK") {
+          summary = `Total: ${r.total} Kg (1:${r.tfh1||0}, 2:${r.tfh2||0}, 3:${r.tfh3||0}, 4:${r.tfh4||0})`;
+        } else if (sheetId === "CONSUMABLE") {
+          const logged = Object.entries(r.items || {}).filter(([_,v]) => v.received !== "" || v.consumed !== "").map(([k]) => k).join(", ");
+          summary = logged || "Updated";
+        } else if (sheetId === "WORK_BREAKDOWN") {
+          summary = `[${r.equipment}] ${r.description} (${r.status})`;
+        }
+        html += `<tr>
+          <td>${r.date}</td>
+          <td>${summary}</td>
+          <td>${r.submittedBy}</td>
+          ${isAdmin ? `<td><button class="btn btn-danger btn-sm" onclick="deleteRecord('${sheetId}', ${r.id})">Del</button></td>` : ""}
+        </tr>`;
+      });
+      html += `</tbody></table>`;
+      wrap.innerHTML = html;
+    }
+
+    function renderAdminUsers() {
+      const wrap = document.getElementById("adminUsersList");
+      wrap.innerHTML = state.users.map(u => `
+        <div class="user-card">
+          <div class="user-card-head">
+            <div>
+              <strong>${u.name || u.username}</strong>
+              <span style="color:var(--muted); font-size:12px;"> (@${u.username} ${u.isAdmin ? "• ADMIN" : ""})</span>
+            </div>
+            <div style="display:flex; gap:6px;">
+              <button class="btn btn-outline btn-sm" onclick="resetPassword('${u.username}')">Reset Pass</button>
+              ${u.username !== "admin" ? `<button class="btn btn-danger btn-sm" onclick="deleteUser('${u.username}')">Delete</button>` : ""}
+            </div>
+          </div>
+          <div class="perm-grid">
+            ${SHEETS.map(s => `
+              <label class="perm-chip">
+                <input type="checkbox"
+                  ${u.isAdmin || u.permissions.includes(s.id) ? "checked" : ""}
+                  ${u.isAdmin ? "disabled" : ""}
+                  onchange="togglePerm('${u.username}','${s.id}', this.checked)" />
+                ${s.label}
+              </label>
+            `).join("")}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function togglePerm(username, sheetId, granted) {
+      const user = state.users.find(u => u.username === username);
+      if (!user || user.isAdmin) return;
+      if (granted) {
+        if (!user.permissions.includes(sheetId)) user.permissions.push(sheetId);
+      } else {
+        user.permissions = user.permissions.filter(p => p !== sheetId);
+      }
+      saveState();
+      showToast(`Updated ${sheetId} access for ${username}.`);
+    }
+
+    function resetPassword(username) {
+      const np = prompt("Enter new password for " + username + ":");
+      if (!np || !np.trim()) return;
+      const user = state.users.find(u => u.username === username);
+      if (user) {
+        user.password = np.trim();
+        saveState();
+        showToast("Password updated for " + username);
+      }
+    }
+
+    function deleteUser(username) {
+      if (!confirm("Delete user " + username + "?")) return;
+      state.users = state.users.filter(u => u.username !== username);
+      saveState();
+      renderAdminUsers();
+      showToast("User deleted.");
+    }
+
+    function addNewUser() {
+      const username = document.getElementById("newUsername").value.trim().toLowerCase();
+      const name = document.getElementById("newDisplayName").value.trim();
+      const password = document.getElementById("newPassword").value.trim();
+      const permissions = Array.from(document.querySelectorAll(".new-user-perm:checked")).map(c => c.value);
+
+      if (!username || !password) { showToast("Username and password are required.", "error"); return; }
+      if (state.users.some(u => u.username === username)) { showToast("Username already exists.", "error"); return; }
+
+      state.users.push({ username, password, name: name || username, isAdmin: false, permissions });
+      saveState();
+      renderAdminUsers();
+      document.getElementById("newUsername").value = "";
+      document.getElementById("newDisplayName").value = "";
+      document.getElementById("newPassword").value = "";
+      document.querySelectorAll(".new-user-perm").forEach(c => c.checked = false);
+      showToast("User '" + username + "' created!");
+    }
+
+    function loadGitHubConfigUI() {
+      document.getElementById("ghOwner").value = state.gh.owner || "Ghostfreak013";
+      document.getElementById("ghRepo").value = state.gh.repo || "Daily-report-";
+      document.getElementById("ghBranch").value = state.gh.branch || "main";
+      document.getElementById("ghPath").value = state.gh.path || "utility_sync_data.json";
+      document.getElementById("ghToken").value = state.gh.token || "";
+    }
+
+    function saveGitHubConfig() {
+      state.gh = {
+        owner: document.getElementById("ghOwner").value.trim(),
+        repo: document.getElementById("ghRepo").value.trim(),
+        branch: document.getElementById("ghBranch").value.trim() || "main",
+        path: document.getElementById("ghPath").value.trim() || "utility_sync_data.json",
+        token: document.getElementById("ghToken").value.trim()
+      };
+      saveState();
+      showToast("GitHub sync configuration saved.");
+    }
+
+    async function pushToGitHub() {
+      if (state.currentUser?.isAdmin && document.getElementById("ghOwner").value.trim()) saveGitHubConfig();
+      const { owner, repo, branch, path, token } = state.gh;
+      if (!owner || !repo || !token) {
+        showToast("Configure GitHub Owner, Repo, and Token in Admin Panel first.", "error");
+        return;
+      }
+
+      const apiUrl = `https://api.github.com/repos/${owner}/${repo}/contents/${path}`;
+      try {
+        let sha = null;
+        const getRes = await fetch(`${apiUrl}?ref=${branch}&t=${Date.now()}`, {
+          cache: "no-store",
+          headers: {
+            Authorization: `Bearer ${token}`,
+            Accept: "application/vnd.github+json"
+          }
+        });
+
+        if (getRes.ok) {
+          const existing = await getRes.json();
+          sha = existing.sha;
+
+          try {
+            const remote = JSON.parse(decodeURIComponent(escape(atob(existing.content.replace(/\n/g, "")))));
+            if (remote && remote.data) {
+              Object.keys(state.data).forEach(sheet => {
+                const localList = state.data[sheet] || [];
+                const remoteList = remote.data[sheet] || [];
+                const map = new Map();
+                remoteList.forEach(r => map.set(r.id, r));
+                localList.forEach(r => map.set(r.id, r));
+                state.data[sheet] = Array.from(map.values()).sort((a, b) => b.id - a.id);
+              });
+              saveState();
+            }
+          } catch (mergeErr) {
+            console.warn("Merge skipped:", mergeErr);
+          }
+        }
+
+        const payload = {
+          updatedAt: new Date().toISOString(),
+          updatedBy: state.currentUser.username,
+          users: state.users,
+          data: state.data
+        };
+        const contentB64 = btoa(unescape(encodeURIComponent(JSON.stringify(payload, null, 2))));
+        const body = {
+          message: `Sync utility data (${todayISO()})`,
+          content: contentB64,
+          branch
+        };
+        if (sha) body.sha = sha;
+
+        const putRes = await fetch(apiUrl, {
+          method: "PUT",
+          cache: "no-store",
+          headers: {
+            Authorization: `Bearer ${token}`,
+            Accept: "application/vnd.github+json",
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify(body)
+        });
+
+        if (!putRes.ok) {
+          const errData = await putRes.json().catch(() => ({}));
+          throw new Error(`HTTP ${putRes.status} ${errData.message || ""}`);
+        }
+
+        renderAllRecents();
+        showToast("Data synced to GitHub successfully!");
+      } catch (err) {
+        showToast("GitHub Push Failed: " + err.message, "error");
+      }
+    }
+
+    async function pullFromGitHub() {
+      if (state.currentUser?.isAdmin && document.getElementById("ghOwner").value.trim()) saveGitHubConfig();
+      const { owner, repo, branch, path, token } = state.gh;
+      if (!owner || !repo) { showToast("Configure GitHub Owner & Repo in Admin Panel first.", "error"); return; }
+
+      const apiUrl = `https://api.github.com/repos/${owner}/${repo}/contents/${path}?ref=${branch}&t=${Date.now()}`;
+      try {
+        const headers = { Accept: "application/vnd.github+json" };
+        if (token) headers.Authorization = `Bearer ${token}`;
+        const res = await fetch(apiUrl, { cache: "no-store", headers });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const json = await res.json();
+        const decoded = JSON.parse(decodeURIComponent(escape(atob(json.content.replace(/\n/g, "")))));
+        if (Array.isArray(decoded.users) && decoded.users.length) state.users = decoded.users;
+        if (decoded.data) state.data = Object.assign(state.data, decoded.data);
+        saveState();
+        renderAllRecents();
+        if (state.currentUser?.isAdmin) renderAdminUsers();
+        showToast("Latest data pulled from GitHub!");
+      } catch (err) {
+        showToast("GitHub Pull Failed: " + err.message, "error");
+      }
+    }
+
+    function downloadFile(filename, content, mime) {
+      const blob = new Blob([content], { type: mime });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(a.href);
+    }
+
+    function exportJSON() {
+      const payload = { exportedAt: new Date().toISOString(), users: state.users, data: state.data };
+      downloadFile("utility_sync_data.json", JSON.stringify(payload, null, 2), "application/json");
+      showToast("Downloaded utility_sync_data.json");
+    }
+
+    function exportCSV(sheetId) {
+      const rows = state.data[sheetId] || [];
+      if (!rows.length) { showToast("No records to export for " + sheetId, "error"); return; }
+      let headers = [], lines = [];
+      if (sheetId === "COMPRESSOR") {
+        headers = ["Date", "SubmittedBy"];
+        for (let i = 1; i <= 9; i++) headers.push(`Comp${i}_Total`, `Comp${i}_Load`, `Comp${i}_kWh`);
+        lines = rows.map(r => {
+          const cols = [r.date, r.submittedBy];
+          for (let i = 1; i <= 9; i++) {
+            const c = (r.readings && r.readings["comp" + i]) || {};
+            cols.push(c.total ?? "", c.load ?? "", c.kwh ?? "");
+          }
+          return cols.join(",");
+        });
+      } else if (sheetId === "TSG") {
+        headers = ["Date", "Steam", "Pressure", "Remarks", "SubmittedBy"];
+        lines = rows.map(r => [r.date, r.steam, r.pressure, `"${(r.remarks||"").replace(/"/g,'""')}"`, r.submittedBy].join(","));
+      } else if (sheetId === "TFH_HUSK") {
+        headers = ["Date", "TFH1", "TFH2", "TFH3", "TFH4", "Total", "SubmittedBy"];
+        lines = rows.map(r => [r.date, r.tfh1, r.tfh2, r.tfh3, r.tfh4, r.total, r.submittedBy].join(","));
+      } else if (sheetId === "CONSUMABLE") {
+        headers = ["Date", "SubmittedBy"];
+        CONSUMABLES.forEach(c => headers.push(`${c}_Received`, `${c}_Consumed`));
+        lines = rows.map(r => {
+          const cols = [r.date, r.submittedBy];
+          CONSUMABLES.forEach(c => {
+            const it = (r.items && r.items[c]) || {};
+            cols.push(it.received ?? "", it.consumed ?? "");
+          });
+          return cols.join(",");
+        });
+      } else if (sheetId === "WORK_BREAKDOWN") {
+        headers = ["Date", "Equipment", "Description", "Reason", "DowntimeHrs", "Status", "SubmittedBy"];
+        lines = rows.map(r => [
+          r.date,
+          `"${(r.equipment||"").replace(/"/g,'""')}"`,
+          `"${(r.description||"").replace(/"/g,'""')}"`,
+          `"${(r.reason||"").replace(/"/g,'""')}"`,
+          r.downtime,
+          r.status,
+          r.submittedBy
+        ].join(","));
+      }
+      downloadFile(`${sheetId.toLowerCase()}_export.csv`, [headers.join(","), ...lines].join("\n"), "text/csv");
+      showToast(`Exported ${sheetId} CSV!`);
+    }
+
+    document.getElementById("loginForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const u = document.getElementById("loginUser").value.trim().toLowerCase();
+      const p = document.getElementById("loginPass").value;
+      const found = state.users.find(x => x.username.toLowerCase() === u && x.password === p);
+      if (!found) { showToast("Invalid username or password.", "error"); return; }
+      state.currentUser = found;
+      sessionStorage.setItem(STORAGE_KEYS.SESSION, found.username);
+      renderAppForUser();
+      showToast("Welcome, " + (found.name || found.username) + "!");
+    });
+
+    document.getElementById("btnLogout").addEventListener("click", () => {
+      state.currentUser = null;
+      sessionStorage.removeItem(STORAGE_KEYS.SESSION);
+      document.getElementById("appView").classList.add("hidden");
+      document.getElementById("loginView").classList.remove("hidden");
+      document.getElementById("loginPass").value = "";
+      showToast("Signed out.");
+    });
+
+    document.getElementById("btnQuickSync").addEventListener("click", () => {
+      pushToGitHub();
+    });
+
+    loadState();
+    renderDefaultCreds();
+    buildDynamicForms();
+    const savedUser = sessionStorage.getItem(STORAGE_KEYS.SESSION);
+    if (savedUser) {
+      const found = state.users.find(u => u.username === savedUser);
+      if (found) { state.currentUser = found; renderAppForUser(); }
+    }
+  </script>
+</body>
+</html>
+
