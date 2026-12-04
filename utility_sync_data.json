@@ -1,0 +1,63 @@
+{
+  "updatedAt": "2026-12-04T16:55:47.996Z",
+  "updatedBy": "admin",
+  "users": [
+    {
+      "username": "admin",
+      "password": "admin123",
+      "name": "Plant Utility In-charge",
+      "isAdmin": true,
+      "permissions": [
+        "COMPRESSOR",
+        "TSG",
+        "TFH_HUSK",
+        "CONSUMABLE",
+        "WORK_BREAKDOWN"
+      ]
+    },
+    {
+      "username": "comp",
+      "password": "comp123",
+      "name": "Compressor Operator",
+      "isAdmin": false,
+      "permissions": [
+        "COMPRESSOR"
+      ]
+    },
+    {
+      "username": "tfh",
+      "password": "tfh123",
+      "name": "TFH / TSG Operator",
+      "isAdmin": false,
+      "permissions": [
+        "TFH_HUSK",
+        "TSG"
+      ]
+    },
+    {
+      "username": "store",
+      "password": "store123",
+      "name": "Consumable Storekeeper",
+      "isAdmin": false,
+      "permissions": [
+        "CONSUMABLE"
+      ]
+    },
+    {
+      "username": "maint",
+      "password": "maint123",
+      "name": "Maintenance Technician",
+      "isAdmin": false,
+      "permissions": [
+        "WORK_BREAKDOWN"
+      ]
+    }
+  ],
+  "data": {
+    "COMPRESSOR": [],
+    "TSG": [],
+    "TFH_HUSK": [],
+    "CONSUMABLE": [],
+    "WORK_BREAKDOWN": []
+  }
+}
