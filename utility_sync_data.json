@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04T17:39:17.451Z",
+  "updatedAt": "2026-12-04T17:43:47.229Z",
   "updatedBy": "admin",
   "users": [
     {
@@ -54,7 +54,61 @@
     }
   ],
   "data": {
-    "COMPRESSOR": [],
+    "COMPRESSOR": [
+      {
+        "id": 1796404867835,
+        "date": "2026-12-04",
+        "submittedBy": "admin",
+        "submittedAt": "2026-12-04T17:21:07.835Z",
+        "readings": {
+          "comp1": {
+            "total": 5,
+            "load": 8,
+            "kwh": 5
+          },
+          "comp2": {
+            "total": 5,
+            "load": 5,
+            "kwh": 5
+          },
+          "comp3": {
+            "total": 5,
+            "load": 5,
+            "kwh": 6
+          },
+          "comp4": {
+            "total": 9,
+            "load": 9,
+            "kwh": 9
+          },
+          "comp5": {
+            "total": 9,
+            "load": 9,
+            "kwh": 9
+          },
+          "comp6": {
+            "total": 9,
+            "load": 9,
+            "kwh": 9
+          },
+          "comp7": {
+            "total": 6,
+            "load": 9,
+            "kwh": 9
+          },
+          "comp8": {
+            "total": 9,
+            "load": 9,
+            "kwh": 9
+          },
+          "comp9": {
+            "total": 9,
+            "load": 9,
+            "kwh": 9
+          }
+        }
+      }
+    ],
     "TSG": [],
     "TFH_HUSK": [],
     "CONSUMABLE": [],
