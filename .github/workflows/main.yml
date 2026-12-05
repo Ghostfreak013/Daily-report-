@@ -13,10 +13,10 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Unzip app files if needed
+      - name: Unzip v2 app package if present
         run: |
-          if [ -f "utility-daily-report-app.zip" ]; then
-            unzip -o utility-daily-report-app.zip
+          if [ -f "utility-daily-report-v2.zip" ]; then
+            unzip -o utility-daily-report-v2.zip
           fi
 
       - name: Set up Node.js
@@ -39,6 +39,15 @@ jobs:
         run: |
           npx cap add android
           npx cap sync android
+
+      - name: Apply App Icon & Splash Screen
+        run: |
+          if [ -f "logo.png" ]; then
+            mkdir -p assets
+            cp logo.png assets/icon-only.png
+            cp logo.png assets/splash.png
+            npx -y @capacitor/assets generate --android --iconBackgroundColor '#0b1324' --splashBackgroundColor '#0b1324'
+          fi
 
       - name: Build Debug APK
         run: |
