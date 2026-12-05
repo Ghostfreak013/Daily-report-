@@ -13,14 +13,14 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Unzip v6 app package if present
+      - name: Unzip latest app package
         run: |
-          if [ -f "utility-daily-report-v6.zip" ]; then
-            unzip -o utility-daily-report-v6.zip
-          elif [ -f "utility-daily-report-v5.zip" ]; then
-            unzip -o utility-daily-report-v5.zip
-          elif [ -f "utility-daily-report-v4-complete.zip" ]; then
-            unzip -o utility-daily-report-v4-complete.zip
+          LATEST_ZIP=$(ls -v utility-daily-report-v*.zip 2>/dev/null | tail -n 1)
+          if [ -n "$LATEST_ZIP" ]; then
+            echo "Unzipping $LATEST_ZIP..."
+            unzip -o "$LATEST_ZIP"
+          else
+            echo "No versioned zip found, using existing repo files."
           fi
 
       - name: Set up Node.js
