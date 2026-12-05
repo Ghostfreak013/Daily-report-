@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-05T02:15:47.803Z",
+  "updatedAt": "2026-12-05T02:28:25.073Z",
   "updatedBy": "admin",
   "users": [
     {
       "username": "admin",
-      "password": "admin123",
+      "password": "Admin$2027",
       "name": "Plant Utility In-charge",
       "isAdmin": true,
       "canLogin": true,
@@ -13,12 +13,18 @@
         "TSG",
         "TFH_HUSK",
         "CONSUMABLE",
-        "WORK_BREAKDOWN"
+        "WORK_BREAKDOWN",
+        "PRODUCTION",
+        "INDENTS_ISSUE",
+        "CHILLER",
+        "COOLING_TOWER",
+        "AHU_AIR_WASHER",
+        "CRANE_HOIST"
       ]
     },
     {
       "username": "comp",
-      "password": "Comp@19",
+      "password": "comp123",
       "name": "Compressor Operator",
       "isAdmin": false,
       "canLogin": true,
@@ -38,13 +44,26 @@
       ]
     },
     {
+      "username": "hvac",
+      "password": "hvac123",
+      "name": "Chiller / CT / AHU Operator",
+      "isAdmin": false,
+      "canLogin": true,
+      "permissions": [
+        "CHILLER",
+        "COOLING_TOWER",
+        "AHU_AIR_WASHER"
+      ]
+    },
+    {
       "username": "store",
       "password": "store123",
       "name": "Consumable Storekeeper",
       "isAdmin": false,
       "canLogin": true,
       "permissions": [
-        "CONSUMABLE"
+        "CONSUMABLE",
+        "INDENTS_ISSUE"
       ]
     },
     {
@@ -54,7 +73,19 @@
       "isAdmin": false,
       "canLogin": true,
       "permissions": [
-        "WORK_BREAKDOWN"
+        "WORK_BREAKDOWN",
+        "CRANE_HOIST",
+        "INDENTS_ISSUE"
+      ]
+    },
+    {
+      "username": "prod",
+      "password": "prod123",
+      "name": "Production Operator",
+      "isAdmin": false,
+      "canLogin": true,
+      "permissions": [
+        "PRODUCTION"
       ]
     }
   ],
@@ -62,46 +93,626 @@
     {
       "id": "COMPRESSOR",
       "label": "COMPRESSOR",
+      "excelSheet": "COMPRESSOR",
+      "sheetMode": "MONTHLY",
+      "dateCol": "B",
       "startRow": 4,
       "isCore": true,
-      "fields": []
+      "fieldMap": [
+        {
+          "key": "c1_name",
+          "label": "Comp 1 Display Name",
+          "col": "C",
+          "isGroupTitle": true,
+          "value": "Compressor 1 (Mark)"
+        },
+        {
+          "key": "c1_total",
+          "label": "Comp 1 Total Running Hrs",
+          "col": "C"
+        },
+        {
+          "key": "c1_load",
+          "label": "Comp 1 On Load Hrs",
+          "col": "D"
+        },
+        {
+          "key": "c1_kwh",
+          "label": "Comp 1 Energy Meter (kWh)",
+          "col": "E"
+        },
+        {
+          "key": "c2_name",
+          "label": "Comp 2 Display Name",
+          "col": "I",
+          "isGroupTitle": true,
+          "value": "Compressor 2 (Calender 2)"
+        },
+        {
+          "key": "c2_total",
+          "label": "Comp 2 Total Running Hrs",
+          "col": "I"
+        },
+        {
+          "key": "c2_load",
+          "label": "Comp 2 On Load Hrs",
+          "col": "J"
+        },
+        {
+          "key": "c2_kwh",
+          "label": "Comp 2 Energy Meter (kWh)",
+          "col": "K"
+        },
+        {
+          "key": "c3_name",
+          "label": "Comp 3 Display Name",
+          "col": "O",
+          "isGroupTitle": true,
+          "value": "Compressor 3 (Calender 4)"
+        },
+        {
+          "key": "c3_total",
+          "label": "Comp 3 Total Running Hrs",
+          "col": "O"
+        },
+        {
+          "key": "c3_load",
+          "label": "Comp 3 On Load Hrs",
+          "col": "P"
+        },
+        {
+          "key": "c3_kwh",
+          "label": "Comp 3 Energy Meter (kWh)",
+          "col": "Q"
+        },
+        {
+          "key": "c4_name",
+          "label": "Comp 4 Display Name",
+          "col": "U",
+          "isGroupTitle": true,
+          "value": "Compressor 4 (Fabric)"
+        },
+        {
+          "key": "c4_total",
+          "label": "Comp 4 Total Running Hrs",
+          "col": "U"
+        },
+        {
+          "key": "c4_load",
+          "label": "Comp 4 On Load Hrs",
+          "col": "V"
+        },
+        {
+          "key": "c4_kwh",
+          "label": "Comp 4 Energy Meter (kWh)",
+          "col": "W"
+        },
+        {
+          "key": "c5_name",
+          "label": "Comp 5 Display Name",
+          "col": "AA",
+          "isGroupTitle": true,
+          "value": "Compressor 5 (Calender 5)"
+        },
+        {
+          "key": "c5_total",
+          "label": "Comp 5 Total Running Hrs",
+          "col": "AA"
+        },
+        {
+          "key": "c5_load",
+          "label": "Comp 5 On Load Hrs",
+          "col": "AB"
+        },
+        {
+          "key": "c5_kwh",
+          "label": "Comp 5 Energy Meter (kWh)",
+          "col": "AC"
+        },
+        {
+          "key": "c6_name",
+          "label": "Comp 6 Display Name",
+          "col": "AG",
+          "isGroupTitle": true,
+          "value": "Compressor 6 (Boreas)"
+        },
+        {
+          "key": "c6_total",
+          "label": "Comp 6 Total Running Hrs",
+          "col": "AG"
+        },
+        {
+          "key": "c6_load",
+          "label": "Comp 6 On Load Hrs",
+          "col": "AH"
+        },
+        {
+          "key": "c6_kwh",
+          "label": "Comp 6 Energy Meter (kWh)",
+          "col": "AI"
+        },
+        {
+          "key": "c7_name",
+          "label": "Comp 7 Display Name",
+          "col": "AM",
+          "isGroupTitle": true,
+          "value": "Compressor 7 (Laminator 9)"
+        },
+        {
+          "key": "c7_total",
+          "label": "Comp 7 Total Running Hrs",
+          "col": "AM"
+        },
+        {
+          "key": "c7_load",
+          "label": "Comp 7 On Load Hrs",
+          "col": "AN"
+        },
+        {
+          "key": "c7_kwh",
+          "label": "Comp 7 Energy Meter (kWh)",
+          "col": "AO"
+        },
+        {
+          "key": "c8_name",
+          "label": "Comp 8 Display Name",
+          "col": "AS",
+          "isGroupTitle": true,
+          "value": "Compressor 8 (Tape Plant)"
+        },
+        {
+          "key": "c8_total",
+          "label": "Comp 8 Total Running Hrs",
+          "col": "AS"
+        },
+        {
+          "key": "c8_load",
+          "label": "Comp 8 On Load Hrs",
+          "col": "AT"
+        },
+        {
+          "key": "c8_kwh",
+          "label": "Comp 8 Energy Meter (kWh)",
+          "col": "AU"
+        },
+        {
+          "key": "c9_name",
+          "label": "Comp 9 Display Name",
+          "col": "AY",
+          "isGroupTitle": true,
+          "value": "Compressor 9 (Dispatch)"
+        },
+        {
+          "key": "c9_total",
+          "label": "Comp 9 Total Running Hrs",
+          "col": "AY"
+        },
+        {
+          "key": "c9_load",
+          "label": "Comp 9 On Load Hrs",
+          "col": "AZ"
+        },
+        {
+          "key": "c9_kwh",
+          "label": "Comp 9 Energy Meter (kWh)",
+          "col": "BA"
+        }
+      ]
     },
     {
       "id": "TSG",
       "label": "TSG",
+      "excelSheet": "TSG",
+      "sheetMode": "MONTHLY",
+      "dateCol": "B",
       "startRow": 4,
       "isCore": true,
-      "fields": [
-        "Steam Generation (Ton/Kg)",
-        "Operating Pressure (Bar)",
-        "Remarks"
+      "fieldMap": [
+        {
+          "key": "steam",
+          "label": "Steam Consumption",
+          "col": "C"
+        },
+        {
+          "key": "softWater",
+          "label": "Soft Water Consumption",
+          "col": "D"
+        }
       ]
     },
     {
       "id": "TFH_HUSK",
-      "label": "TFH HUSK",
+      "label": "HUSK & EXPANSION",
+      "excelSheet": "HUSK",
+      "sheetMode": "MONTHLY",
+      "dateCol": "B",
       "startRow": 4,
       "isCore": true,
-      "fields": [
-        "TFH 1 Husk (Kg)",
-        "TFH 2 Husk (Kg)",
-        "TFH 3 Husk (Kg)",
-        "TFH 4 Husk (Kg)"
+      "fieldMap": [
+        {
+          "key": "tfh1",
+          "label": "TFH 1 Husk (Kg)",
+          "col": "C"
+        },
+        {
+          "key": "tfh2",
+          "label": "TFH 2 Husk (Kg)",
+          "col": "D"
+        },
+        {
+          "key": "tfh3",
+          "label": "TFH 3 Husk (Kg)",
+          "col": "E"
+        },
+        {
+          "key": "tfh4",
+          "label": "TFH 4 Husk (Kg)",
+          "col": "F"
+        },
+        {
+          "key": "expTank",
+          "label": "Expansion Tank Level (Cm)",
+          "col": "G"
+        }
       ]
     },
     {
       "id": "CONSUMABLE",
       "label": "CONSUMABLE",
-      "startRow": 6,
+      "excelSheet": "CONSUMABLE",
+      "sheetMode": "MONTHLY",
+      "dateCol": "B",
+      "startRow": 4,
       "isCore": true,
-      "fields": []
+      "fieldMap": [
+        {
+          "key": "Husk_rec",
+          "label": "Husk - Received",
+          "col": "D"
+        },
+        {
+          "key": "Husk_use",
+          "label": "Husk - Consumed",
+          "col": "E"
+        },
+        {
+          "key": "Oil_rec",
+          "label": "Thermic Fluid S2 - Received",
+          "col": "G"
+        },
+        {
+          "key": "Oil_use",
+          "label": "Thermic Fluid S2 - Consumed",
+          "col": "H"
+        },
+        {
+          "key": "Salt_rec",
+          "label": "Salt - Received",
+          "col": "J"
+        },
+        {
+          "key": "Salt_use",
+          "label": "Salt - Consumed",
+          "col": "K"
+        },
+        {
+          "key": "Coal_rec",
+          "label": "Coal - Received",
+          "col": "M"
+        },
+        {
+          "key": "Coal_use",
+          "label": "Coal - Consumed",
+          "col": "N"
+        },
+        {
+          "key": "Sand_rec",
+          "label": "Sand - Received",
+          "col": "P"
+        },
+        {
+          "key": "Sand_use",
+          "label": "Sand - Consumed",
+          "col": "Q"
+        }
+      ]
     },
     {
       "id": "WORK_BREAKDOWN",
-      "label": "WORK & BRAKEDOWN",
-      "startRow": 3,
+      "label": "BREAKDOWN",
+      "excelSheet": "BREAKDOWN",
+      "sheetMode": "MONTHLY",
+      "dateCol": "B",
+      "startRow": 4,
       "isCore": true,
-      "fields": []
+      "fieldMap": [
+        {
+          "key": "machine",
+          "label": "Machine / Equipment",
+          "col": "C"
+        },
+        {
+          "key": "description",
+          "label": "Breakdown Description",
+          "col": "D"
+        },
+        {
+          "key": "status",
+          "label": "Status",
+          "col": "E"
+        },
+        {
+          "key": "doneBy",
+          "label": "Done By",
+          "col": "F"
+        },
+        {
+          "key": "spare",
+          "label": "Spare Used",
+          "col": "G"
+        },
+        {
+          "key": "cost",
+          "label": "Approx. Cost (Rs.)",
+          "col": "H"
+        }
+      ]
+    },
+    {
+      "id": "PRODUCTION",
+      "label": "PRODUCTION",
+      "excelSheet": "PRODUCTION",
+      "sheetMode": "MONTHLY",
+      "dateCol": "B",
+      "startRow": 4,
+      "isCore": true,
+      "fieldMap": [
+        {
+          "key": "flexQty",
+          "label": "Daily Flex Production",
+          "col": "C"
+        },
+        {
+          "key": "flexHusk",
+          "label": "Daily Flex Husk Consumption",
+          "col": "E"
+        },
+        {
+          "key": "tapeQty",
+          "label": "Daily Tape Production",
+          "col": "J"
+        },
+        {
+          "key": "tapeHusk",
+          "label": "Daily Tape Husk Consumption",
+          "col": "L"
+        }
+      ]
+    },
+    {
+      "id": "INDENTS_ISSUE",
+      "label": "INDENTS & ISSUE",
+      "excelSheet": "MASTER INDENTS AND ISSUE",
+      "sheetMode": "EXACT",
+      "dateCol": "B",
+      "startRow": 4,
+      "isCore": true,
+      "fieldMap": [
+        {
+          "key": "issue_date",
+          "label": "Issue Date Column",
+          "col": "B"
+        },
+        {
+          "key": "issue_code",
+          "label": "Issue Item Code",
+          "col": "C"
+        },
+        {
+          "key": "issue_desc",
+          "label": "Issue Item Description",
+          "col": "D"
+        },
+        {
+          "key": "issue_cost",
+          "label": "Issue Cost (Rs.)",
+          "col": "E"
+        },
+        {
+          "key": "issue_used",
+          "label": "Issue Used For",
+          "col": "F"
+        },
+        {
+          "key": "indent_date",
+          "label": "Indent Date Column",
+          "col": "H"
+        },
+        {
+          "key": "indent_code",
+          "label": "Indent Item Code",
+          "col": "I"
+        },
+        {
+          "key": "indent_desc",
+          "label": "Indent Item Description",
+          "col": "J"
+        },
+        {
+          "key": "indent_cost",
+          "label": "Indent Cost (Rs.)",
+          "col": "K"
+        },
+        {
+          "key": "indent_used",
+          "label": "Indent Used For",
+          "col": "L"
+        }
+      ]
+    },
+    {
+      "id": "CHILLER",
+      "label": "CHILLER",
+      "excelSheet": "CHILLER",
+      "sheetMode": "MONTHLY",
+      "dateCol": "B",
+      "startRow": 4,
+      "isCore": true,
+      "fieldMap": [
+        {
+          "key": "unit",
+          "label": "Chiller Unit / Line",
+          "col": "C"
+        },
+        {
+          "key": "supplyTemp",
+          "label": "Supply Temp (°C)",
+          "col": "D"
+        },
+        {
+          "key": "returnTemp",
+          "label": "Return Temp (°C)",
+          "col": "E"
+        },
+        {
+          "key": "loadPct",
+          "label": "Compressor Load (%)",
+          "col": "F"
+        },
+        {
+          "key": "amps",
+          "label": "Current (Amps)",
+          "col": "G"
+        },
+        {
+          "key": "status",
+          "label": "Running Status",
+          "col": "H"
+        },
+        {
+          "key": "remarks",
+          "label": "Remarks",
+          "col": "I"
+        }
+      ]
+    },
+    {
+      "id": "COOLING_TOWER",
+      "label": "COOLING TOWER",
+      "excelSheet": "COOLING TOWER",
+      "sheetMode": "MONTHLY",
+      "dateCol": "B",
+      "startRow": 4,
+      "isCore": true,
+      "fieldMap": [
+        {
+          "key": "unit",
+          "label": "Cooling Tower / Cell",
+          "col": "C"
+        },
+        {
+          "key": "hotTemp",
+          "label": "Hot Water In (°C)",
+          "col": "D"
+        },
+        {
+          "key": "coldTemp",
+          "label": "Cold Water Out (°C)",
+          "col": "E"
+        },
+        {
+          "key": "basinVal",
+          "label": "Basin Temp / TDS",
+          "col": "F"
+        },
+        {
+          "key": "status",
+          "label": "Fan & Pump Status",
+          "col": "G"
+        },
+        {
+          "key": "remarks",
+          "label": "Remarks",
+          "col": "H"
+        }
+      ]
+    },
+    {
+      "id": "AHU_AIR_WASHER",
+      "label": "AHU & AIR WASHER",
+      "excelSheet": "AHU AIR WASHER",
+      "sheetMode": "MONTHLY",
+      "dateCol": "B",
+      "startRow": 4,
+      "isCore": true,
+      "fieldMap": [
+        {
+          "key": "unit",
+          "label": "AHU / Air Washer Unit",
+          "col": "C"
+        },
+        {
+          "key": "supplyTemp",
+          "label": "Supply Air Temp (°C)",
+          "col": "D"
+        },
+        {
+          "key": "returnTemp",
+          "label": "Return Air Temp (°C)",
+          "col": "E"
+        },
+        {
+          "key": "rh",
+          "label": "Humidity RH (%)",
+          "col": "F"
+        },
+        {
+          "key": "status",
+          "label": "Filter & Pump Status",
+          "col": "G"
+        },
+        {
+          "key": "remarks",
+          "label": "Remarks",
+          "col": "H"
+        }
+      ]
+    },
+    {
+      "id": "CRANE_HOIST",
+      "label": "EOT CRANE & HOIST",
+      "excelSheet": "CRANE HOIST",
+      "sheetMode": "MONTHLY",
+      "dateCol": "B",
+      "startRow": 4,
+      "isCore": true,
+      "fieldMap": [
+        {
+          "key": "unit",
+          "label": "EOT Crane / Hoist Name",
+          "col": "C"
+        },
+        {
+          "key": "runningHrs",
+          "label": "Running Hours",
+          "col": "D"
+        },
+        {
+          "key": "ropeStatus",
+          "label": "Wire Rope / Chain & Brake",
+          "col": "E"
+        },
+        {
+          "key": "limitStatus",
+          "label": "Limit Switch & Controls",
+          "col": "F"
+        },
+        {
+          "key": "remarks",
+          "label": "Inspection Remarks",
+          "col": "G"
+        }
+      ]
     }
   ],
   "data": {
@@ -173,6 +784,12 @@
     ],
     "TFH_HUSK": [],
     "CONSUMABLE": [],
-    "WORK_BREAKDOWN": []
+    "WORK_BREAKDOWN": [],
+    "PRODUCTION": [],
+    "INDENTS_ISSUE": [],
+    "CHILLER": [],
+    "COOLING_TOWER": [],
+    "AHU_AIR_WASHER": [],
+    "CRANE_HOIST": []
   }
 }
