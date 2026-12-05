@@ -13,10 +13,14 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Unzip v2 app package if present
+      - name: Unzip v6 app package if present
         run: |
-          if [ -f "utility-daily-report-v2.zip" ]; then
-            unzip -o utility-daily-report-v2.zip
+          if [ -f "utility-daily-report-v6.zip" ]; then
+            unzip -o utility-daily-report-v6.zip
+          elif [ -f "utility-daily-report-v5.zip" ]; then
+            unzip -o utility-daily-report-v5.zip
+          elif [ -f "utility-daily-report-v4-complete.zip" ]; then
+            unzip -o utility-daily-report-v4-complete.zip
           fi
 
       - name: Set up Node.js
