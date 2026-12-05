@@ -1,12 +1,13 @@
 {
-  "updatedAt": "2026-12-04T17:44:48.074Z",
-  "updatedBy": "comp",
+  "updatedAt": "2026-12-05T01:35:42.940Z",
+  "updatedBy": "admin",
   "users": [
     {
       "username": "admin",
       "password": "admin123",
       "name": "Plant Utility In-charge",
       "isAdmin": true,
+      "canLogin": true,
       "permissions": [
         "COMPRESSOR",
         "TSG",
@@ -20,6 +21,7 @@
       "password": "comp123",
       "name": "Compressor Operator",
       "isAdmin": false,
+      "canLogin": true,
       "permissions": [
         "COMPRESSOR"
       ]
@@ -29,6 +31,7 @@
       "password": "tfh123",
       "name": "TFH / TSG Operator",
       "isAdmin": false,
+      "canLogin": true,
       "permissions": [
         "TFH_HUSK",
         "TSG"
@@ -39,6 +42,7 @@
       "password": "store123",
       "name": "Consumable Storekeeper",
       "isAdmin": false,
+      "canLogin": true,
       "permissions": [
         "CONSUMABLE"
       ]
@@ -48,9 +52,56 @@
       "password": "maint123",
       "name": "Maintenance Technician",
       "isAdmin": false,
+      "canLogin": true,
       "permissions": [
         "WORK_BREAKDOWN"
       ]
+    }
+  ],
+  "sheets": [
+    {
+      "id": "COMPRESSOR",
+      "label": "COMPRESSOR",
+      "startRow": 4,
+      "isCore": true,
+      "fields": []
+    },
+    {
+      "id": "TSG",
+      "label": "TSG",
+      "startRow": 4,
+      "isCore": true,
+      "fields": [
+        "Steam Generation (Ton/Kg)",
+        "Operating Pressure (Bar)",
+        "Remarks"
+      ]
+    },
+    {
+      "id": "TFH_HUSK",
+      "label": "TFH HUSK",
+      "startRow": 4,
+      "isCore": true,
+      "fields": [
+        "TFH 1 Husk (Kg)",
+        "TFH 2 Husk (Kg)",
+        "TFH 3 Husk (Kg)",
+        "TFH 4 Husk (Kg)"
+      ]
+    },
+    {
+      "id": "CONSUMABLE",
+      "label": "CONSUMABLE",
+      "startRow": 6,
+      "isCore": true,
+      "fields": []
+    },
+    {
+      "id": "WORK_BREAKDOWN",
+      "label": "WORK & BRAKEDOWN",
+      "startRow": 3,
+      "isCore": true,
+      "fields": []
     }
   ],
   "data": {
