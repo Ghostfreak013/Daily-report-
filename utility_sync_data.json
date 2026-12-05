@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-05T01:35:50.521Z",
+  "updatedAt": "2026-12-05T02:15:01.074Z",
   "updatedBy": "admin",
   "users": [
     {
@@ -18,7 +18,7 @@
     },
     {
       "username": "comp",
-      "password": "comp123",
+      "password": "Comp@19",
       "name": "Compressor Operator",
       "isAdmin": false,
       "canLogin": true,
@@ -160,7 +160,17 @@
         }
       }
     ],
-    "TSG": [],
+    "TSG": [
+      {
+        "id": 1796436897356,
+        "date": "2026-12-05",
+        "steam": 9,
+        "pressure": 9,
+        "remarks": "J",
+        "submittedBy": "admin",
+        "submittedAt": "2026-12-05T02:14:57.356Z"
+      }
+    ],
     "TFH_HUSK": [],
     "CONSUMABLE": [],
     "WORK_BREAKDOWN": []
