@@ -15,13 +15,14 @@ jobs:
 
       - name: Unzip latest app package
         run: |
-          LATEST_ZIP=$(ls -v utility-daily-report-v*.zip 2>/dev/null | tail -n 1)
+          LATEST_ZIP=$(ls -t *.zip 2>/dev/null | head -n 1)
           if [ -n "$LATEST_ZIP" ]; then
             echo "Unzipping $LATEST_ZIP..."
-            unzip -o "$LATEST_ZIP"
+            unzip -o "$LATEST_ZIP" -d .
           else
-            echo "No versioned zip found, using existing repo files."
+            echo "No ZIP file found, using repository files directly."
           fi
+          ls -la
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
@@ -37,30 +38,19 @@ jobs:
       - name: Install dependencies & prepare web folder
         run: |
           npm install
-          npm run build
+          mkdir -p www
+          if [ -f index.html ]; then cp -f index.html www/; fi
+          if [ -f logo.svg ]; then cp -f logo.svg www/; fi
+          if [ -f logo.png ]; then cp -f logo.png www/; fi
+          if [ -f manifest.json ]; then cp -f manifest.json www/; fi
 
       - name: Add Android platform & sync
         run: |
-          npx cap add android
+          if [ ! -d "android" ]; then
+            npx cap add android
+          fi
           npx cap sync android
 
       - name: Apply App Icon & Splash Screen
         run: |
-          if [ -f "logo.png" ]; then
-            mkdir -p assets
-            cp logo.png assets/icon-only.png
-            cp logo.png assets/splash.png
-            npx -y @capacitor/assets generate --android --iconBackgroundColor '#0b1324' --splashBackgroundColor '#0b1324'
-          fi
-
-      - name: Build Debug APK
-        run: |
-          cd android
-          chmod +x gradlew
-          ./gradlew assembleDebug
-
-      - name: Upload APK Artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: Utility-Daily-Report-APK
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if [ -
