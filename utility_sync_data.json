@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-06T12:23:19.384Z",
+  "updatedAt": "2026-12-07T15:43:44.761Z",
   "updatedBy": "admin",
   "users": [
     {
@@ -715,63 +715,11 @@
       ]
     }
   ],
-  "deletedIds": [],
+  "deletedIds": [
+    "1796406263332"
+  ],
   "data": {
-    "COMPRESSOR": [
-      {
-        "id": 1796406263332,
-        "date": "2026-12-04",
-        "submittedBy": "comp",
-        "submittedAt": "2026-12-04T17:44:23.332Z",
-        "readings": {
-          "comp1": {
-            "total": 6,
-            "load": 9,
-            "kwh": 9
-          },
-          "comp2": {
-            "total": 9,
-            "load": 9,
-            "kwh": 9
-          },
-          "comp3": {
-            "total": 9,
-            "load": 9,
-            "kwh": 9
-          },
-          "comp4": {
-            "total": 9,
-            "load": 9,
-            "kwh": 9
-          },
-          "comp5": {
-            "total": 9,
-            "load": 9,
-            "kwh": 9
-          },
-          "comp6": {
-            "total": 9,
-            "load": 6,
-            "kwh": 6
-          },
-          "comp7": {
-            "total": 9,
-            "load": 9,
-            "kwh": 6
-          },
-          "comp8": {
-            "total": 9,
-            "load": 0.99,
-            "kwh": 6.9
-          },
-          "comp9": {
-            "total": 9.9,
-            "load": 6,
-            "kwh": 6
-          }
-        }
-      }
-    ],
+    "COMPRESSOR": [],
     "TSG": [
       {
         "id": 1796559763076,
