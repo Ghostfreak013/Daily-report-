@@ -37,12 +37,14 @@ jobs:
           npx cap add android || true
           npx cap sync android
 
-          # Apply custom app icon
+          # Apply custom app icon (skip mipmap-anydpi-v26 to prevent duplicate resource error)
           if [ -f logo.png ]; then
-            for dir in android/app/src/main/res/mipmap-*; do
-              cp logo.png "$dir/ic_launcher.png" || true
-              cp logo.png "$dir/ic_launcher_round.png" || true
-              cp logo.png "$dir/ic_launcher_foreground.png" || true
+            rm -rf android/app/src/main/res/mipmap-anydpi-v26
+            for dir in android/app/src/main/res/mipmap-*dpi; do
+              rm -f "$dir/ic_launcher.webp" "$dir/ic_launcher_round.webp"
+              cp logo.png "$dir/ic_launcher.png"
+              cp logo.png "$dir/ic_launcher_round.png"
+              cp logo.png "$dir/ic_launcher_foreground.png"
             done
           fi
 
