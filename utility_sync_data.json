@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T15:43:44.761Z",
+  "updatedAt": "2026-12-14T12:33:45.893Z",
   "updatedBy": "admin",
   "users": [
     {
@@ -719,8 +719,72 @@
     "1796406263332"
   ],
   "data": {
-    "COMPRESSOR": [],
+    "COMPRESSOR": [
+      {
+        "id": 1797236006380,
+        "date": "2026-12-14",
+        "submittedBy": "admin",
+        "submittedAt": "2026-12-14T08:13:26.380Z",
+        "readings": {
+          "comp1": {
+            "total": 8439,
+            "load": 8152,
+            "kwh": 0
+          },
+          "comp2": {
+            "total": 105371,
+            "load": 99585,
+            "kwh": 34338.8
+          },
+          "comp3": {
+            "total": "",
+            "load": "",
+            "kwh": ""
+          },
+          "comp4": {
+            "total": "",
+            "load": "",
+            "kwh": ""
+          },
+          "comp5": {
+            "total": "",
+            "load": "",
+            "kwh": ""
+          },
+          "comp6": {
+            "total": "",
+            "load": "",
+            "kwh": ""
+          },
+          "comp7": {
+            "total": "",
+            "load": "",
+            "kwh": ""
+          },
+          "comp8": {
+            "total": "",
+            "load": "",
+            "kwh": ""
+          },
+          "comp9": {
+            "total": "",
+            "load": "",
+            "kwh": ""
+          }
+        },
+        "extraFields": []
+      }
+    ],
     "TSG": [
+      {
+        "id": 1797236094103,
+        "date": "2026-12-14",
+        "steam": 0,
+        "softWater": 0,
+        "extraFields": [],
+        "submittedBy": "admin",
+        "submittedAt": "2026-12-14T08:14:54.103Z"
+      },
       {
         "id": 1796559763076,
         "date": "2026-12-03",
@@ -748,13 +812,124 @@
         "submittedAt": "2026-12-05T02:14:57.356Z"
       }
     ],
-    "TFH_HUSK": [],
-    "CONSUMABLE": [],
+    "TFH_HUSK": [
+      {
+        "id": 1797236214409,
+        "date": "2026-12-14",
+        "tfh1": 12000,
+        "tfh2": 15000,
+        "tfh3": 0,
+        "tfh4": 0,
+        "expTank": 61,
+        "total": 27000,
+        "tfhDetails": {
+          "tfh1": {
+            "husk": 12000,
+            "inTemp": 265,
+            "outTemp": 246,
+            "deltaT": -19,
+            "efficiency": "",
+            "flow": 124,
+            "runHrs": 24
+          },
+          "tfh2": {
+            "husk": 15000,
+            "inTemp": 250,
+            "outTemp": 230,
+            "deltaT": -20,
+            "efficiency": "",
+            "flow": 124,
+            "runHrs": 24
+          },
+          "tfh3": {
+            "husk": 0,
+            "inTemp": 0,
+            "outTemp": 0,
+            "deltaT": 0,
+            "efficiency": "",
+            "flow": 0,
+            "runHrs": 0
+          },
+          "tfh4": {
+            "husk": 0,
+            "inTemp": 0,
+            "outTemp": 0,
+            "deltaT": 0,
+            "efficiency": "",
+            "flow": 0,
+            "runHrs": 0
+          }
+        },
+        "extraFields": [],
+        "submittedBy": "admin",
+        "submittedAt": "2026-12-14T08:16:54.409Z"
+      }
+    ],
+    "CONSUMABLE": [
+      {
+        "id": 1797236249567,
+        "date": "2026-12-14",
+        "items": {
+          "Husk": {
+            "received": 42130,
+            "consumed": 27000
+          },
+          "Oil": {
+            "received": 0,
+            "consumed": 0
+          },
+          "Salt": {
+            "received": 0,
+            "consumed": 0
+          },
+          "Coal": {
+            "received": 0,
+            "consumed": 0
+          },
+          "Sand": {
+            "received": 0,
+            "consumed": 0
+          }
+        },
+        "extraFields": [],
+        "submittedBy": "admin",
+        "submittedAt": "2026-12-14T08:17:29.567Z"
+      }
+    ],
     "WORK_BREAKDOWN": [],
     "PRODUCTION": [],
     "INDENTS_ISSUE": [],
-    "CHILLER": [],
-    "COOLING_TOWER": [],
+    "CHILLER": [
+      {
+        "id": 1797236274200,
+        "date": "2026-12-14",
+        "unit": "CHILLER - 1 BK1 FOAM BRD [UK/PPL/UTI/CH - 1 - BK1]",
+        "supplyTemp": 24,
+        "returnTemp": 22,
+        "loadPct": 21,
+        "amps": 21,
+        "status": "RUNNING",
+        "remarks": "00",
+        "extraFields": [],
+        "submittedBy": "admin",
+        "submittedAt": "2026-12-14T08:17:54.200Z"
+      }
+    ],
+    "COOLING_TOWER": [
+      {
+        "id": 1797236295671,
+        "date": "2026-12-14",
+        "unit": "28",
+        "hotTemp": 31,
+        "coldTemp": 28,
+        "basinVal": 28,
+        "status": "OK / RUNNING",
+        "remarks": "",
+        "extraFields": [],
+        "submittedBy": "admin",
+        "submittedAt": "2026-12-14T08:18:15.671Z"
+      }
+    ],
     "AHU_AIR_WASHER": [],
     "CRANE_HOIST": []
   }
