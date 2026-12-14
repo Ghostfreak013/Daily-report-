@@ -65,16 +65,25 @@ jobs:
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
-          echo "$KEYSTORE_BASE64" | base64 -d > release.keystore
+          # Strip any accidental spaces, newlines, or invisible zero-width characters
+          CLEAN_SPASS=$(printf '%s' "$KEYSTORE_PASSWORD" | tr -d '[:space:]' | sed 's/\xe2\x80\x8b//g')
+          CLEAN_KPASS=$(printf '%s' "$KEY_PASSWORD" | tr -d '[:space:]' | sed 's/\xe2\x80\x8b//g')
+          CLEAN_ALIAS=$(printf '%s' "$KEY_ALIAS" | tr -d '[:space:]' | sed 's/\xe2\x80\x8b//g')
+
+          printf '%s' "$KEYSTORE_BASE64" | tr -d '[:space:]' | base64 -d > release.keystore
+
+          # Verify keystore & password immediately before running Gradle
+          keytool -list -keystore release.keystore -storepass "$CLEAN_SPASS" -alias "$CLEAN_ALIAS"
+
           chmod +x gradlew
           ./gradlew assembleRelease \
             -Pandroid.injected.signing.store.file="$(pwd)/release.keystore" \
-            -Pandroid.injected.signing.store.password="$KEYSTORE_PASSWORD" \
-            -Pandroid.injected.signing.key.alias="$KEY_ALIAS" \
-            -Pandroid.injected.signing.key.password="$KEY_PASSWORD"
+            -Pandroid.injected.signing.store.password="$CLEAN_SPASS" \
+            -Pandroid.injected.signing.key.alias="$CLEAN_ALIAS" \
+            -Pandroid.injected.signing.key.password="$CLEAN_KPASS"
 
       - name: Publish GitHub Release (Triggers In-App OTA Update)
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           tag_name: v${{ env.APP_VER }}
           name: Utility Daily Report v${{ env.APP_VER }}
