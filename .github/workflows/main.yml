@@ -32,7 +32,13 @@ jobs:
 
       - name: Build Capacitor Android Project
         working-directory: app_src
+        env:
+          APP_GH_TOKEN: ${{ secrets.APP_GH_TOKEN }}
         run: |
+          # Inject GitHub token into app before syncing to Android (zero-setup for operator phones)
+          CLEAN_TOKEN=$(printf '%s' "$APP_GH_TOKEN" | tr -d '[:space:]')
+          sed -i "s/__APP_GH_TOKEN__/$CLEAN_TOKEN/g" index.html www/index.html
+
           npm install
           npx cap add android || true
           npx cap sync android
