@@ -24,6 +24,9 @@ jobs:
           distribution: temurin
           java-version: 21
 
+      - name: Setup Gradle Cache
+        uses: gradle/actions/setup-gradle@v4
+
       - name: Unzip Latest App Package
         run: |
           ZIP_FILE=$(ls -t *.zip | head -n 1)
@@ -42,6 +45,9 @@ jobs:
           npm install
           npx cap add android || true
           npx cap sync android
+
+          # Use Google's Maven Central mirror to prevent 429 Too Many Requests errors
+          find android -name "build.gradle" -exec sed -i 's|mavenCentral()|maven { url "https://maven-central.storage-download.googleapis.com/maven2/" }\n        mavenCentral()|g' {} +
 
           # Apply custom app icon (skip mipmap-anydpi-v26 to prevent duplicate resource error)
           if [ -f logo.png ]; then
