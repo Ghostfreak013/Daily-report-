@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T00:59:58.011Z",
+  "updatedAt": "2026-12-17T01:23:01.533Z",
   "updatedBy": "admin",
   "users": [
     {
@@ -29,7 +29,8 @@
       "isAdmin": false,
       "canLogin": true,
       "permissions": [
-        "COMPRESSOR"
+        "COMPRESSOR",
+        "CRANE_HOIST"
       ]
     },
     {
@@ -40,7 +41,8 @@
       "canLogin": true,
       "permissions": [
         "TFH_HUSK",
-        "TSG"
+        "TSG",
+        "CONSUMABLE"
       ]
     },
     {
@@ -51,8 +53,7 @@
       "canLogin": true,
       "permissions": [
         "CHILLER",
-        "COOLING_TOWER",
-        "AHU_AIR_WASHER"
+        "COOLING_TOWER"
       ]
     },
     {
@@ -62,7 +63,6 @@
       "isAdmin": false,
       "canLogin": true,
       "permissions": [
-        "CONSUMABLE",
         "INDENTS_ISSUE"
       ]
     },
@@ -74,7 +74,6 @@
       "canLogin": true,
       "permissions": [
         "WORK_BREAKDOWN",
-        "CRANE_HOIST",
         "INDENTS_ISSUE"
       ]
     },
@@ -86,6 +85,16 @@
       "canLogin": true,
       "permissions": [
         "PRODUCTION"
+      ]
+    },
+    {
+      "username": "ahu",
+      "password": "Ahu123",
+      "name": "AHU & Air washer",
+      "isAdmin": false,
+      "canLogin": true,
+      "permissions": [
+        "AHU_AIR_WASHER"
       ]
     }
   ],
@@ -776,6 +785,15 @@
       }
     ],
     "TSG": [
+      {
+        "id": 1797469282018,
+        "date": "2026-12-17",
+        "steam": 0,
+        "softWater": 0,
+        "extraFields": [],
+        "submittedBy": "tfh",
+        "submittedAt": "2026-12-17T01:01:22.018Z"
+      },
       {
         "id": 1797236094103,
         "date": "2026-12-14",
