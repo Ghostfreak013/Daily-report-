@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T10:28:03.196Z",
+  "updatedAt": "2026-12-19T10:28:51.678Z",
   "updatedBy": "tfh",
   "users": [
     {
@@ -1292,6 +1292,35 @@
       }
     ],
     "CONSUMABLE": [
+      {
+        "id": 1797676130602,
+        "date": "2026-12-19",
+        "items": {
+          "Husk": {
+            "received": 6880,
+            "consumed": 32000
+          },
+          "Oil": {
+            "received": 0,
+            "consumed": 0
+          },
+          "Salt": {
+            "received": 0,
+            "consumed": 0
+          },
+          "Coal": {
+            "received": 0,
+            "consumed": 0
+          },
+          "Sand": {
+            "received": 0,
+            "consumed": 0
+          }
+        },
+        "extraFields": [],
+        "submittedBy": "tfh",
+        "submittedAt": "2026-12-19T10:28:50.602Z"
+      },
       {
         "id": 1797665671014,
         "date": "2026-12-17",
