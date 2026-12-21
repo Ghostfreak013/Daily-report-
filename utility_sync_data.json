@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T07:47:45.667Z",
+  "updatedAt": "2026-12-21T07:53:42.287Z",
   "updatedBy": "admin",
   "users": [
     {
@@ -95,7 +95,8 @@
       "canLogin": true,
       "permissions": [
         "AHU_AIR_WASHER",
-        "COMPRESSOR"
+        "COMPRESSOR",
+        "COOLING_TOWER"
       ]
     }
   ],
