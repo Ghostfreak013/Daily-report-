@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T07:53:42.287Z",
+  "updatedAt": "2026-12-21T07:56:10.386Z",
   "updatedBy": "admin",
   "users": [
     {
@@ -53,38 +53,8 @@
       "canLogin": true,
       "permissions": [
         "CHILLER",
-        "COOLING_TOWER"
-      ]
-    },
-    {
-      "username": "store",
-      "password": "store123",
-      "name": "Consumable Storekeeper",
-      "isAdmin": false,
-      "canLogin": true,
-      "permissions": [
-        "INDENTS_ISSUE"
-      ]
-    },
-    {
-      "username": "maint",
-      "password": "maint123",
-      "name": "Maintenance Technician",
-      "isAdmin": false,
-      "canLogin": true,
-      "permissions": [
-        "WORK_BREAKDOWN",
-        "INDENTS_ISSUE"
-      ]
-    },
-    {
-      "username": "prod",
-      "password": "prod123",
-      "name": "Production Operator",
-      "isAdmin": false,
-      "canLogin": true,
-      "permissions": [
-        "PRODUCTION"
+        "AHU_AIR_WASHER",
+        "WORK_BREAKDOWN"
       ]
     },
     {
