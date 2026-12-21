@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-21T04:19:27.416Z",
-  "updatedBy": "tfh",
+  "updatedAt": "2026-12-21T07:47:09.892Z",
+  "updatedBy": "admin",
   "users": [
     {
       "username": "admin",
@@ -89,12 +89,13 @@
     },
     {
       "username": "ahu",
-      "password": "Ahu123",
+      "password": "ahu123",
       "name": "AHU & Air washer",
       "isAdmin": false,
       "canLogin": true,
       "permissions": [
-        "AHU_AIR_WASHER"
+        "AHU_AIR_WASHER",
+        "COMPRESSOR"
       ]
     }
   ],
