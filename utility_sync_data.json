@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T04:00:22.801Z",
+  "updatedAt": "2026-12-22T04:01:09.518Z",
   "updatedBy": "hvac",
   "users": [
     {
@@ -1904,6 +1904,20 @@
     "PRODUCTION": [],
     "INDENTS_ISSUE": [],
     "CHILLER": [
+      {
+        "id": 1797912068760,
+        "date": "2026-12-22",
+        "unit": "CHILLER - 12 BS7 39TR DÉCOR [UK/PPL/UTI/CH - 11 - BS7]",
+        "supplyTemp": "",
+        "returnTemp": "",
+        "loadPct": "",
+        "amps": "",
+        "status": "STANDBY",
+        "remarks": "",
+        "extraFields": [],
+        "submittedBy": "hvac",
+        "submittedAt": "2026-12-22T04:01:08.760Z"
+      },
       {
         "id": 1797912021293,
         "date": "2026-12-22",
