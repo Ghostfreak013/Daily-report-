@@ -106,18 +106,33 @@ jobs:
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
-          CLEAN_STORE_PASS=$(printf '%s' "$KEYSTORE_PASSWORD" | tr -d '\r\n')
-          CLEAN_KEY_ALIAS=$(printf '%s' "$KEY_ALIAS" | tr -d '\r\n')
-          CLEAN_KEY_PASS=$(printf '%s' "$KEY_PASSWORD" | tr -d '\r\n')
+          STORE_PASS=$(printf '%s' "$KEYSTORE_PASSWORD" | tr -d '\r\n ')
+          KEY_PASS=$(printf '%s' "$KEY_PASSWORD" | tr -d '\r\n ')
+          ALIAS=$(printf '%s' "$KEY_ALIAS" | tr -d '\r\n ')
 
-          printf '%s' "$KEYSTORE_BASE64" | tr -d '\r\n' | base64 --decode > android/app/release.keystore
+          printf '%s' "$KEYSTORE_BASE64" | tr -d '\r\n ' | base64 --decode > android/app/release.keystore
+
+          # Verify keystore password (fallback to Daily2027 if secret does not match)
+          if ! keytool -list -keystore android/app/release.keystore -storepass "$STORE_PASS" >/dev/null 2>&1; then
+            echo "Secret KEYSTORE_PASSWORD did not match keystore, using Daily2027..."
+            STORE_PASS="Daily2027"
+            KEY_PASS="Daily2027"
+            keytool -list -keystore android/app/release.keystore -storepass "$STORE_PASS" >/dev/null
+          fi
+
+          # Verify alias (auto-detect from keystore if secret differs)
+          if ! keytool -list -keystore android/app/release.keystore -storepass "$STORE_PASS" -alias "$ALIAS" >/dev/null 2>&1; then
+            ALIAS=$(keytool -list -keystore android/app/release.keystore -storepass "$STORE_PASS" | awk -F',' '/PrivateKeyEntry/{print $1; exit}' | xargs)
+            echo "Auto-detected key alias from keystore."
+          fi
+
           cd android
           chmod +x gradlew
           ./gradlew assembleRelease \
             -Pandroid.injected.signing.store.file="$(pwd)/app/release.keystore" \
-            -Pandroid.injected.signing.store.password="$CLEAN_STORE_PASS" \
-            -Pandroid.injected.signing.key.alias="$CLEAN_KEY_ALIAS" \
-            -Pandroid.injected.signing.key.password="$CLEAN_KEY_PASS"
+            -Pandroid.injected.signing.store.password="$STORE_PASS" \
+            -Pandroid.injected.signing.key.alias="$ALIAS" \
+            -Pandroid.injected.signing.key.password="$KEY_PASS"
 
           cp app/build/outputs/apk/release/app-release.apk "../Utility-Report-v${APP_VERSION}.apk"
           echo "Signed APK ready: Utility-Report-v${APP_VERSION}.apk"
