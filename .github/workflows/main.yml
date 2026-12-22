@@ -70,9 +70,10 @@ jobs:
           sed -i "s/versionCode [0-9]\+/versionCode ${VERSION_CODE}/g" android/app/build.gradle
           sed -i "s/versionName \".*\"/versionName \"${APP_VERSION}\"/g" android/app/build.gradle
 
-          # Apply logo.png as Android launcher icon if present
+          # Apply logo.png as Android launcher icon if present (avoids mipmap-anydpi-v26 duplicate conflict)
           if [ -f "logo.png" ]; then
-            for dir in android/app/src/main/res/mipmap-*; do
+            rm -rf android/app/src/main/res/mipmap-anydpi-v26
+            for dir in android/app/src/main/res/mipmap-*dpi; do
               [ -d "$dir" ] && cp logo.png "$dir/ic_launcher.png" && cp logo.png "$dir/ic_launcher_round.png" && cp logo.png "$dir/ic_launcher_foreground.png"
             done
           fi
