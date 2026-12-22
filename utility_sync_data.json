@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T03:52:27.017Z",
+  "updatedAt": "2026-12-22T03:52:50.166Z",
   "updatedBy": "hvac",
   "users": [
     {
@@ -1904,6 +1904,20 @@
     "PRODUCTION": [],
     "INDENTS_ISSUE": [],
     "CHILLER": [
+      {
+        "id": 1797911569185,
+        "date": "2026-12-22",
+        "unit": "CHILLER - 7 BK4 (DICOR M11) [UK/PPL/UTI/CH - 7 - BK4]",
+        "supplyTemp": "",
+        "returnTemp": 12,
+        "loadPct": "",
+        "amps": "",
+        "status": "RUNNING",
+        "remarks": "",
+        "extraFields": [],
+        "submittedBy": "hvac",
+        "submittedAt": "2026-12-22T03:52:49.186Z"
+      },
       {
         "id": 1797911546135,
         "date": "2026-12-22",
