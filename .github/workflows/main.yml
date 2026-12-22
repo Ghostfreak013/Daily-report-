@@ -100,8 +100,8 @@ jobs:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
         run: |
-          STORE_PASS="Daily2027"
-          KEY_PASS="Daily2027"
+          STORE_PASS="PmKey2026"
+          KEY_PASS="PmKey2026"
           ALIAS=$(printf '%s' "$KEY_ALIAS" | tr -d '\r\n ')
 
           printf '%s' "$KEYSTORE_BASE64" | tr -d '\r\n ' | base64 --decode > android/app/release.keystore
