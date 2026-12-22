@@ -11,92 +11,118 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout Repository
+        uses: actions/checkout@v4
 
       - name: Setup Node & Java 21
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: '20'
 
-      - uses: actions/setup-java@v4
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
         with:
-          distribution: temurin
-          java-version: 21
+          distribution: 'temurin'
+          java-version: '17'
 
       - name: Setup Gradle Cache
         uses: gradle/actions/setup-gradle@v4
 
-      - name: Unzip Latest App Package
-        run: |
-          ZIP_FILE=$(ls -t *.zip | head -n 1)
-          echo "Using $ZIP_FILE"
-          unzip -o "$ZIP_FILE" -d app_src
-
-      - name: Build Capacitor Android Project
-        working-directory: app_src
+      - name: Extract Latest App ZIP & Inject GitHub Token
         env:
           APP_GH_TOKEN: ${{ secrets.APP_GH_TOKEN }}
         run: |
-          # Inject GitHub token into app before syncing to Android (zero-setup for operator phones)
-          CLEAN_TOKEN=$(printf '%s' "$APP_GH_TOKEN" | tr -d '[:space:]')
-          sed -i "s/__APP_GH_TOKEN__/$CLEAN_TOKEN/g" index.html www/index.html
+          ZIP_FILE=$(ls -v utility_daily_report_updated_v*.zip 2>/dev/null | tail -n 1)
+          if [ -z "$ZIP_FILE" ]; then
+            echo "ERROR: No utility_daily_report_updated_v*.zip found in repo!"
+            exit 1
+          fi
+          echo "Using ZIP: $ZIP_FILE"
+          unzip -o "$ZIP_FILE" -d .
 
+          # Inject baked-in GitHub token for seamless operator auto-sync
+          if [ -n "$APP_GH_TOKEN" ]; then
+            sed -i "s|__APP_GH_TOKEN__|${APP_GH_TOKEN}|g" index.html
+            [ -f www/index.html ] && sed -i "s|__APP_GH_TOKEN__|${APP_GH_TOKEN}|g" www/index.html
+            echo "APP_GH_TOKEN injected successfully."
+          else
+            echo "WARNING: APP_GH_TOKEN secret is not set."
+          fi
+
+          # Read version from package.json
+          APP_VERSION=$(node -p "require('./package.json').version")
+          VERSION_CODE=$(node -e "const p=''+require('./package.json').version; const a=p.split('.').map(Number); console.log(a[0]*10000 + a[1]*100 + (a[2]||0));")
+          echo "APP_VERSION=$APP_VERSION" >> $GITHUB_ENV
+          echo "VERSION_CODE=$VERSION_CODE" >> $GITHUB_ENV
+          echo "Building version $APP_VERSION (versionCode $VERSION_CODE)"
+
+      - name: Install Dependencies & Sync Capacitor Android
+        run: |
           npm install
-          npx cap add android || true
+          if [ ! -d "android" ]; then
+            npx cap add android
+          fi
           npx cap sync android
 
-          # Use Google's Maven Central mirror to prevent 429 Too Many Requests errors
-          find android -name "build.gradle" -exec sed -i 's|mavenCentral()|maven { url "https://maven-central.storage-download.googleapis.com/maven2/" }\n        mavenCentral()|g' {} +
+          # Update versionCode & versionName in android/app/build.gradle
+          sed -i "s/versionCode [0-9]\+/versionCode ${VERSION_CODE}/g" android/app/build.gradle
+          sed -i "s/versionName \".*\"/versionName \"${APP_VERSION}\"/g" android/app/build.gradle
 
-          # Apply custom app icon (skip mipmap-anydpi-v26 to prevent duplicate resource error)
-          if [ -f logo.png ]; then
-            rm -rf android/app/src/main/res/mipmap-anydpi-v26
-            for dir in android/app/src/main/res/mipmap-*dpi; do
-              rm -f "$dir/ic_launcher.webp" "$dir/ic_launcher_round.webp"
-              cp logo.png "$dir/ic_launcher.png"
-              cp logo.png "$dir/ic_launcher_round.png"
-              cp logo.png "$dir/ic_launcher_foreground.png"
+          # Apply logo.png as Android launcher icon if present
+          if [ -f "logo.png" ]; then
+            for dir in android/app/src/main/res/mipmap-*; do
+              [ -d "$dir" ] && cp logo.png "$dir/ic_launcher.png" && cp logo.png "$dir/ic_launcher_round.png" && cp logo.png "$dir/ic_launcher_foreground.png"
             done
           fi
 
-          # Read version from package.json & auto-increment versionCode using GitHub run number
-          APP_VER=$(node -p "require('./package.json').version")
-          VER_CODE=$((10 + ${{ github.run_number }}))
-          echo "APP_VER=$APP_VER" >> $GITHUB_ENV
-          echo "VER_CODE=$VER_CODE" >> $GITHUB_ENV
-
-          sed -i "s/versionCode [0-9]*/versionCode $VER_CODE/" android/app/build.gradle
-          sed -i "s/versionName \"[^\"]*\"/versionName \"$APP_VER\"/" android/app/build.gradle
+      - name: Configure Gradle Maven Mirror (Fix HTTP 429)
+        run: |
+          mkdir -p ~/.gradle/init.d
+          cat << 'EOF' > ~/.gradle/init.d/maven-mirror.gradle
+          allprojects {
+              buildscript {
+                  repositories {
+                      maven { url "https://maven-central.storage-download.googleapis.com/maven2/" }
+                      google()
+                      mavenCentral()
+                  }
+              }
+              repositories {
+                  maven { url "https://maven-central.storage-download.googleapis.com/maven2/" }
+                  google()
+                  mavenCentral()
+              }
+          }
+          EOF
 
       - name: Decode Keystore & Build Signed Release APK
-        working-directory: app_src/android
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
-          # Strip any accidental spaces, newlines, or invisible zero-width characters
-          CLEAN_SPASS=$(printf '%s' "$KEYSTORE_PASSWORD" | tr -d '[:space:]' | sed 's/\xe2\x80\x8b//g')
-          CLEAN_KPASS=$(printf '%s' "$KEY_PASSWORD" | tr -d '[:space:]' | sed 's/\xe2\x80\x8b//g')
-          CLEAN_ALIAS=$(printf '%s' "$KEY_ALIAS" | tr -d '[:space:]' | sed 's/\xe2\x80\x8b//g')
-
-          printf '%s' "$KEYSTORE_BASE64" | tr -d '[:space:]' | base64 -d > release.keystore
-
-          # Verify keystore & password immediately before running Gradle
-          keytool -list -keystore release.keystore -storepass "$CLEAN_SPASS" -alias "$CLEAN_ALIAS"
-
+          echo "$KEYSTORE_BASE64" | base64 --decode > android/app/release.keystore
+          cd android
           chmod +x gradlew
           ./gradlew assembleRelease \
-            -Pandroid.injected.signing.store.file="$(pwd)/release.keystore" \
-            -Pandroid.injected.signing.store.password="$CLEAN_SPASS" \
-            -Pandroid.injected.signing.key.alias="$CLEAN_ALIAS" \
-            -Pandroid.injected.signing.key.password="$CLEAN_KPASS"
+            -Pandroid.injected.signing.store.file="$(pwd)/app/release.keystore" \
+            -Pandroid.injected.signing.store.password="$KEYSTORE_PASSWORD" \
+            -Pandroid.injected.signing.key.alias="$KEY_ALIAS" \
+            -Pandroid.injected.signing.key.password="$KEY_PASSWORD"
+
+          cp app/build/outputs/apk/release/app-release.apk "../Utility-Report-v${APP_VERSION}.apk"
+          echo "Signed APK ready: Utility-Report-v${APP_VERSION}.apk"
 
       - name: Publish GitHub Release (Triggers In-App OTA Update)
-        uses: softprops/action-gh-release@v3
+        uses: softprops/action-gh-release@v2
         with:
-          tag_name: v${{ env.APP_VER }}
-          name: Utility Daily Report v${{ env.APP_VER }}
-          files: app_src/android/app/build/outputs/apk/release/app-release.apk
+          tag_name: v${{ env.APP_VERSION }}
+          name: Utility Report v${{ env.APP_VERSION }}
+          body: "Automated signed release build for Utility Report v${{ env.APP_VERSION }}."
+          files: |
+            Utility-Report-v${{ env.APP_VERSION }}.apk
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
