@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-23T05:12:47.140Z",
-  "updatedBy": "hvac",
+  "updatedAt": "2026-12-23T05:45:09.944Z",
+  "updatedBy": "tfh",
   "users": [
     {
       "username": "admin",
@@ -757,6 +757,15 @@
       }
     ],
     "TSG": [
+      {
+        "id": 1798004708571,
+        "date": "2026-12-22",
+        "steam": 0,
+        "softWater": 0,
+        "extraFields": [],
+        "submittedBy": "tfh",
+        "submittedAt": "2026-12-23T05:45:08.571Z"
+      },
       {
         "id": 1797740265931,
         "date": "2026-12-20",
