@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T04:34:52.583Z",
+  "updatedAt": "2026-12-23T04:45:49.145Z",
   "updatedBy": "hvac",
   "users": [
     {
@@ -1904,6 +1904,18 @@
     "PRODUCTION": [],
     "INDENTS_ISSUE": [],
     "CHILLER": [
+      {
+        "id": 1798001148271,
+        "date": "2026-12-23",
+        "unit": "CHILLER - 8 BK5 (DICOR M1-M2) [UK/PPL/UTI/CH - 8 BK5]",
+        "supplyTemp": 22.2,
+        "returnTemp": "",
+        "amps": "",
+        "remarks": "",
+        "extraFields": [],
+        "submittedBy": "hvac",
+        "submittedAt": "2026-12-23T04:45:48.271Z"
+      },
       {
         "id": 1798000491628,
         "date": "2026-12-23",
