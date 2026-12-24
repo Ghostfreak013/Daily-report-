@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T05:48:26.883Z",
+  "updatedAt": "2026-12-24T04:15:44.101Z",
   "updatedBy": "tfh",
   "users": [
     {
@@ -757,6 +757,15 @@
       }
     ],
     "TSG": [
+      {
+        "id": 1798085740582,
+        "date": "2026-12-23",
+        "steam": 0,
+        "softWater": 0,
+        "extraFields": [],
+        "submittedBy": "tfh",
+        "submittedAt": "2026-12-24T04:15:40.582Z"
+      },
       {
         "id": 1798004708571,
         "date": "2026-12-22",
