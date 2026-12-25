@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T04:35:33.012Z",
+  "updatedAt": "2026-12-25T04:37:13.209Z",
   "updatedBy": "hvac",
   "users": [
     {
@@ -2426,6 +2426,18 @@
     "PRODUCTION": [],
     "INDENTS_ISSUE": [],
     "CHILLER": [
+      {
+        "id": 1798173428263,
+        "date": "2026-12-25",
+        "unit": "CHILLER - 19 BS8 LAM 8 & 5 [UK/PPL/UTI/CH - 19 - BS8]",
+        "supplyTemp": 15,
+        "returnTemp": 12,
+        "amps": "",
+        "remarks": "944.60",
+        "extraFields": [],
+        "submittedBy": "hvac",
+        "submittedAt": "2026-12-25T04:37:08.263Z"
+      },
       {
         "id": 1798173331539,
         "date": "2026-12-25",
