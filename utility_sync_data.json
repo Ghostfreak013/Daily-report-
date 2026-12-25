@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T04:30:21.848Z",
+  "updatedAt": "2026-12-25T04:31:45.631Z",
   "updatedBy": "hvac",
   "users": [
     {
@@ -2426,6 +2426,18 @@
     "PRODUCTION": [],
     "INDENTS_ISSUE": [],
     "CHILLER": [
+      {
+        "id": 1798173103827,
+        "date": "2026-12-25",
+        "unit": "CHILLER - 17 BK10 (LAM 11) [UK/PPL/UTI/CH - 17 - BK10]",
+        "supplyTemp": 23.6,
+        "returnTemp": "",
+        "amps": "",
+        "remarks": "3506.92",
+        "extraFields": [],
+        "submittedBy": "hvac",
+        "submittedAt": "2026-12-25T04:31:43.827Z"
+      },
       {
         "id": 1798173020430,
         "date": "2026-12-25",
