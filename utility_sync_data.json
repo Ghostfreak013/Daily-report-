@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T04:20:13.640Z",
+  "updatedAt": "2026-12-25T04:21:58.894Z",
   "updatedBy": "hvac",
   "users": [
     {
@@ -2426,6 +2426,18 @@
     "PRODUCTION": [],
     "INDENTS_ISSUE": [],
     "CHILLER": [
+      {
+        "id": 1798172517813,
+        "date": "2026-12-25",
+        "unit": "CHILLER - 11 BS4 CAL 4 [UK/PPL/UTI/CH - 11 - BS4]",
+        "supplyTemp": 15.7,
+        "returnTemp": 8.4,
+        "amps": "",
+        "remarks": "8529.06",
+        "extraFields": [],
+        "submittedBy": "hvac",
+        "submittedAt": "2026-12-25T04:21:57.813Z"
+      },
       {
         "id": 1798172412794,
         "date": "2026-12-25",
