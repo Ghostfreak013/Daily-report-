@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-26T04:32:55.874Z",
-  "updatedBy": "hvac",
+  "updatedAt": "2026-12-26T07:39:08.797Z",
+  "updatedBy": "admin",
   "users": [
     {
       "username": "admin",
@@ -701,6 +701,60 @@
   ],
   "data": {
     "COMPRESSOR": [
+      {
+        "id": 1798270747553,
+        "date": "2026-12-26",
+        "submittedBy": "admin",
+        "submittedAt": "2026-12-26T07:39:07.553Z",
+        "readings": {
+          "comp1": {
+            "total": 8577,
+            "load": 8283,
+            "kwh": 0
+          },
+          "comp2": {
+            "total": "",
+            "load": "",
+            "kwh": ""
+          },
+          "comp3": {
+            "total": "",
+            "load": "",
+            "kwh": ""
+          },
+          "comp4": {
+            "total": "",
+            "load": "",
+            "kwh": ""
+          },
+          "comp5": {
+            "total": "",
+            "load": "",
+            "kwh": ""
+          },
+          "comp6": {
+            "total": "",
+            "load": "",
+            "kwh": ""
+          },
+          "comp7": {
+            "total": "",
+            "load": "",
+            "kwh": ""
+          },
+          "comp8": {
+            "total": "",
+            "load": "",
+            "kwh": ""
+          },
+          "comp9": {
+            "total": "",
+            "load": "",
+            "kwh": ""
+          }
+        },
+        "extraFields": []
+      },
       {
         "id": 1797236006380,
         "date": "2026-12-14",
