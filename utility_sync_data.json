@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T04:46:47.246Z",
+  "updatedAt": "2026-12-27T06:42:18.420Z",
   "updatedBy": "hvac",
   "users": [
     {
@@ -2723,6 +2723,18 @@
     "PRODUCTION": [],
     "INDENTS_ISSUE": [],
     "CHILLER": [
+      {
+        "id": 1798353737047,
+        "date": "2026-12-27",
+        "unit": "CHILLER - 1 BK1 FOAM BRD [UK/PPL/UTI/CH - 1 - BK1]",
+        "supplyTemp": 19.6,
+        "returnTemp": "",
+        "amps": "",
+        "remarks": "89710",
+        "extraFields": [],
+        "submittedBy": "hvac",
+        "submittedAt": "2026-12-27T06:42:17.047Z"
+      },
       {
         "id": 1798346806208,
         "date": "2026-12-27",
