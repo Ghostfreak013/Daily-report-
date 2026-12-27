@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T04:26:15.295Z",
+  "updatedAt": "2026-12-27T04:26:21.669Z",
   "updatedBy": "hvac",
   "users": [
     {
@@ -2723,6 +2723,18 @@
     "PRODUCTION": [],
     "INDENTS_ISSUE": [],
     "CHILLER": [
+      {
+        "id": 1798345580700,
+        "date": "2026-12-27",
+        "unit": "CHILLER - 13 BK7 (LAM 1.6) [UK/PPL/UTI/CH - 13 - BK7]",
+        "supplyTemp": "",
+        "returnTemp": "",
+        "amps": "",
+        "remarks": "Off",
+        "extraFields": [],
+        "submittedBy": "hvac",
+        "submittedAt": "2026-12-27T04:26:20.700Z"
+      },
       {
         "id": 1798345573866,
         "date": "2026-12-27",
