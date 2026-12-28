@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T03:53:06.723Z",
+  "updatedAt": "2026-12-28T03:53:24.380Z",
   "updatedBy": "hvac",
   "users": [
     {
@@ -2723,6 +2723,18 @@
     "PRODUCTION": [],
     "INDENTS_ISSUE": [],
     "CHILLER": [
+      {
+        "id": 1798430002996,
+        "date": "2026-12-28",
+        "unit": "CHILLER - 6 BK3 (DICOR M9-M10) [UK/PPL/UTI/CH - 6 - BK3]",
+        "supplyTemp": 13.5,
+        "returnTemp": "",
+        "amps": "",
+        "remarks": "",
+        "extraFields": [],
+        "submittedBy": "hvac",
+        "submittedAt": "2026-12-28T03:53:22.996Z"
+      },
       {
         "id": 1798429985385,
         "date": "2026-12-28",
