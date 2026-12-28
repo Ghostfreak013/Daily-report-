@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T05:25:00.839Z",
+  "updatedAt": "2026-12-28T05:29:02.030Z",
   "updatedBy": "ahu",
   "users": [
     {
@@ -702,6 +702,60 @@
   ],
   "data": {
     "COMPRESSOR": [
+      {
+        "id": 1798435740756,
+        "date": "2026-12-28",
+        "submittedBy": "ahu",
+        "submittedAt": "2026-12-28T05:29:00.757Z",
+        "readings": {
+          "comp1": {
+            "total": 8577,
+            "load": 8283,
+            "kwh": ""
+          },
+          "comp2": {
+            "total": 5525,
+            "load": 99739,
+            "kwh": 39804
+          },
+          "comp3": {
+            "total": "",
+            "load": "",
+            "kwh": ""
+          },
+          "comp4": {
+            "total": "",
+            "load": "",
+            "kwh": ""
+          },
+          "comp5": {
+            "total": "",
+            "load": "",
+            "kwh": ""
+          },
+          "comp6": {
+            "total": "",
+            "load": "",
+            "kwh": ""
+          },
+          "comp7": {
+            "total": "",
+            "load": "",
+            "kwh": ""
+          },
+          "comp8": {
+            "total": "",
+            "load": "",
+            "kwh": ""
+          },
+          "comp9": {
+            "total": "",
+            "load": "",
+            "kwh": ""
+          }
+        },
+        "extraFields": []
+      },
       {
         "id": 1798435499929,
         "date": "2026-12-28",
