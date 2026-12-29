@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T04:28:36.242Z",
+  "updatedAt": "2026-12-29T04:40:32.033Z",
   "updatedBy": "comp",
   "users": [
     {
@@ -702,6 +702,60 @@
   ],
   "data": {
     "COMPRESSOR": [
+      {
+        "id": 1798519230576,
+        "date": "2026-12-29",
+        "submittedBy": "comp",
+        "submittedAt": "2026-12-29T04:40:30.576Z",
+        "readings": {
+          "comp1": {
+            "total": 8587,
+            "load": 8293,
+            "kwh": 0
+          },
+          "comp2": {
+            "total": 5549,
+            "load": 99763,
+            "kwh": 40645
+          },
+          "comp3": {
+            "total": 83204,
+            "load": 54772,
+            "kwh": 61416
+          },
+          "comp4": {
+            "total": 65844,
+            "load": 44821,
+            "kwh": 99428
+          },
+          "comp5": {
+            "total": 29.14,
+            "load": 27.33,
+            "kwh": 84817
+          },
+          "comp6": {
+            "total": 25716,
+            "load": 0,
+            "kwh": 33405
+          },
+          "comp7": {
+            "total": 42.57,
+            "load": 39.61,
+            "kwh": 51310
+          },
+          "comp8": {
+            "total": 74204,
+            "load": 61256,
+            "kwh": 55705
+          },
+          "comp9": {
+            "total": 4064,
+            "load": 3746,
+            "kwh": 39634
+          }
+        },
+        "extraFields": []
+      },
       {
         "id": 1798444709661,
         "date": "2026-12-28",
