@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T04:11:05.939Z",
+  "updatedAt": "2026-12-29T04:18:31.905Z",
   "updatedBy": "hvac",
   "users": [
     {
@@ -3655,6 +3655,18 @@
     "PRODUCTION": [],
     "INDENTS_ISSUE": [],
     "CHILLER": [
+      {
+        "id": 1798517910472,
+        "date": "2026-12-29",
+        "unit": "CHILLER - 18 BS9 LAM 4 [UK/PPL/UTI/CH - 18 - BS9]",
+        "supplyTemp": "",
+        "returnTemp": 28.6,
+        "amps": "",
+        "remarks": "Hp alarm showing now corrected",
+        "extraFields": [],
+        "submittedBy": "hvac",
+        "submittedAt": "2026-12-29T04:18:30.472Z"
+      },
       {
         "id": 1798517465204,
         "date": "2026-12-29",
