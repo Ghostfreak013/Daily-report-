@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-29T03:59:20.937Z",
-  "updatedBy": "hvac",
+  "updatedAt": "2026-12-29T03:59:44.637Z",
+  "updatedBy": "tfh",
   "users": [
     {
       "username": "admin",
@@ -3389,6 +3389,35 @@
       }
     ],
     "CONSUMABLE": [
+      {
+        "id": 1798516782786,
+        "date": "2026-12-28",
+        "items": {
+          "Husk": {
+            "received": 31400,
+            "consumed": 34000
+          },
+          "Oil": {
+            "received": 0,
+            "consumed": ""
+          },
+          "Salt": {
+            "received": "",
+            "consumed": ""
+          },
+          "Coal": {
+            "received": "",
+            "consumed": 60
+          },
+          "Sand": {
+            "received": "",
+            "consumed": 200
+          }
+        },
+        "extraFields": [],
+        "submittedBy": "tfh",
+        "submittedAt": "2026-12-29T03:59:42.787Z"
+      },
       {
         "id": 1798257848143,
         "date": "2026-12-25",
