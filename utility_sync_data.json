@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-29T04:20:40.482Z",
-  "updatedBy": "hvac",
+  "updatedAt": "2026-12-29T04:28:31.295Z",
+  "updatedBy": "comp",
   "users": [
     {
       "username": "admin",
@@ -1189,6 +1189,60 @@
         "extraFields": []
       },
       {
+        "id": 1798349761530,
+        "date": "2026-12-26",
+        "submittedBy": "comp",
+        "submittedAt": "2026-12-27T05:36:01.530Z",
+        "readings": {
+          "comp1": {
+            "total": 8577,
+            "load": 8283,
+            "kwh": 0
+          },
+          "comp2": {
+            "total": 5502,
+            "load": 99715,
+            "kwh": 38966
+          },
+          "comp3": {
+            "total": 83161,
+            "load": 54743,
+            "kwh": 59801
+          },
+          "comp4": {
+            "total": 65838,
+            "load": 44816,
+            "kwh": 99219
+          },
+          "comp5": {
+            "total": 29.09,
+            "load": 27.28,
+            "kwh": 83060
+          },
+          "comp6": {
+            "total": 25722,
+            "load": 0,
+            "kwh": 31973
+          },
+          "comp7": {
+            "total": 42.54,
+            "load": 39.57,
+            "kwh": 49689
+          },
+          "comp8": {
+            "total": 74164,
+            "load": 61240,
+            "kwh": 54847
+          },
+          "comp9": {
+            "total": 4061,
+            "load": 3743,
+            "kwh": 39561
+          }
+        },
+        "extraFields": []
+      },
+      {
         "id": 1798270946559,
         "date": "2026-12-26",
         "submittedBy": "admin",
@@ -1238,6 +1292,330 @@
             "total": 4061,
             "load": 3142,
             "kwh": 39561
+          }
+        },
+        "extraFields": []
+      },
+      {
+        "id": 1798259859679,
+        "date": "2026-12-25",
+        "submittedBy": "comp",
+        "submittedAt": "2026-12-26T04:37:39.679Z",
+        "readings": {
+          "comp1": {
+            "total": 8577,
+            "load": 8283,
+            "kwh": 0
+          },
+          "comp2": {
+            "total": 5478,
+            "load": 99691,
+            "kwh": 38124
+          },
+          "comp3": {
+            "total": 83144,
+            "load": 54730,
+            "kwh": 59135
+          },
+          "comp4": {
+            "total": 65831,
+            "load": 44813,
+            "kwh": 98986
+          },
+          "comp5": {
+            "total": 29.07,
+            "load": 27.26,
+            "kwh": 82128
+          },
+          "comp6": {
+            "total": 25697,
+            "load": 0,
+            "kwh": 31291
+          },
+          "comp7": {
+            "total": 42.51,
+            "load": 39.55,
+            "kwh": 48600
+          },
+          "comp8": {
+            "total": 74159,
+            "load": 61289,
+            "kwh": 54768
+          },
+          "comp9": {
+            "total": 4061,
+            "load": 3742,
+            "kwh": 39561
+          }
+        },
+        "extraFields": []
+      },
+      {
+        "id": 1798086402518,
+        "date": "2026-12-24",
+        "submittedBy": "comp",
+        "submittedAt": "2026-12-24T04:26:42.518Z",
+        "readings": {
+          "comp1": {
+            "total": 8576,
+            "load": 8283,
+            "kwh": 0
+          },
+          "comp2": {
+            "total": 5477,
+            "load": 99691,
+            "kwh": 38100
+          },
+          "comp3": {
+            "total": 83096,
+            "load": 54682,
+            "kwh": 57115
+          },
+          "comp4": {
+            "total": 65796,
+            "load": 44803,
+            "kwh": 98048
+          },
+          "comp5": {
+            "total": 29.02,
+            "load": 27.21,
+            "kwh": 80281
+          },
+          "comp6": {
+            "total": 25651,
+            "load": 0,
+            "kwh": 29962
+          },
+          "comp7": {
+            "total": 42.46,
+            "load": 39.5,
+            "kwh": 46442
+          },
+          "comp8": {
+            "total": 74159,
+            "load": 61289,
+            "kwh": 54765
+          },
+          "comp9": {
+            "total": 4061,
+            "load": 3742,
+            "kwh": 39561
+          }
+        },
+        "extraFields": []
+      },
+      {
+        "id": 1797913433994,
+        "date": "2026-12-22",
+        "submittedBy": "comp",
+        "submittedAt": "2026-12-22T04:23:53.994Z",
+        "readings": {
+          "comp1": {
+            "total": 8572,
+            "load": 8282,
+            "kwh": 0
+          },
+          "comp2": {
+            "total": 5477,
+            "load": 99691,
+            "kwh": 38097
+          },
+          "comp3": {
+            "total": 83048,
+            "load": 54634,
+            "kwh": 55079
+          },
+          "comp4": {
+            "total": 65757,
+            "load": 44789,
+            "kwh": 96922
+          },
+          "comp5": {
+            "total": 28.97,
+            "load": 27.16,
+            "kwh": 78433
+          },
+          "comp6": {
+            "total": 25604,
+            "load": 0,
+            "kwh": 28574
+          },
+          "comp7": {
+            "total": 42.42,
+            "load": 39.45,
+            "kwh": 44297
+          },
+          "comp8": {
+            "total": 74159,
+            "load": 61289,
+            "kwh": 54765
+          },
+          "comp9": {
+            "total": 4061,
+            "load": 3742,
+            "kwh": 39561
+          }
+        },
+        "extraFields": []
+      },
+      {
+        "id": 1797828445893,
+        "date": "2026-12-21",
+        "submittedBy": "comp",
+        "submittedAt": "2026-12-21T04:47:25.893Z",
+        "readings": {
+          "comp1": {
+            "total": 8564,
+            "load": 8274,
+            "kwh": 0
+          },
+          "comp2": {
+            "total": 5477,
+            "load": 99691,
+            "kwh": 38097
+          },
+          "comp3": {
+            "total": 83024,
+            "load": 54610,
+            "kwh": 54080
+          },
+          "comp4": {
+            "total": 65734,
+            "load": 44775,
+            "kwh": 96131
+          },
+          "comp5": {
+            "total": 28.95,
+            "load": 27.14,
+            "kwh": 77522
+          },
+          "comp6": {
+            "total": 25580,
+            "load": "",
+            "kwh": 27807
+          },
+          "comp7": {
+            "total": 42.4,
+            "load": 39.44,
+            "kwh": 43689
+          },
+          "comp8": {
+            "total": 74159,
+            "load": 61289,
+            "kwh": 54765
+          },
+          "comp9": {
+            "total": 4061,
+            "load": 3742,
+            "kwh": 39561
+          }
+        },
+        "extraFields": []
+      },
+      {
+        "id": 1797741270870,
+        "date": "2026-12-20",
+        "submittedBy": "comp",
+        "submittedAt": "2026-12-20T04:34:30.870Z",
+        "readings": {
+          "comp1": {
+            "total": 8540,
+            "load": 8251,
+            "kwh": 0
+          },
+          "comp2": {
+            "total": 5475,
+            "load": 99689,
+            "kwh": 38041
+          },
+          "comp3": {
+            "total": 83002,
+            "load": 54588,
+            "kwh": 53152
+          },
+          "comp4": {
+            "total": 65710,
+            "load": 446761,
+            "kwh": 95344
+          },
+          "comp5": {
+            "total": 28.93,
+            "load": 27.11,
+            "kwh": 76643
+          },
+          "comp6": {
+            "total": 25556,
+            "load": 0,
+            "kwh": 26916
+          },
+          "comp7": {
+            "total": 42.4,
+            "load": 39.43,
+            "kwh": 43481
+          },
+          "comp8": {
+            "total": 74159,
+            "load": 61239,
+            "kwh": 54765
+          },
+          "comp9": {
+            "total": 4061,
+            "load": 3742,
+            "kwh": 39561
+          }
+        },
+        "extraFields": []
+      },
+      {
+        "id": 1797569637640,
+        "date": "2026-12-18",
+        "submittedBy": "comp",
+        "submittedAt": "2026-12-18T04:53:57.640Z",
+        "readings": {
+          "comp1": {
+            "total": 8493,
+            "load": 8204,
+            "kwh": 0
+          },
+          "comp2": {
+            "total": 5456,
+            "load": 99670,
+            "kwh": 37373
+          },
+          "comp3": {
+            "total": 82997,
+            "load": 54584,
+            "kwh": 52903
+          },
+          "comp4": {
+            "total": 65666,
+            "load": 44725,
+            "kwh": 93593
+          },
+          "comp5": {
+            "total": 28.9,
+            "load": 27.09,
+            "kwh": 75499
+          },
+          "comp6": {
+            "total": 25509,
+            "load": 0,
+            "kwh": 25124
+          },
+          "comp7": {
+            "total": 42.35,
+            "load": 39.39,
+            "kwh": 41318
+          },
+          "comp8": {
+            "total": 74154,
+            "load": 61236,
+            "kwh": 54619
+          },
+          "comp9": {
+            "total": 4067,
+            "load": 3742,
+            "kwh": 39557
           }
         },
         "extraFields": []
