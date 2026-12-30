@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-29T04:40:32.033Z",
-  "updatedBy": "comp",
+  "updatedAt": "2026-12-30T03:42:57.434Z",
+  "updatedBy": "hvac",
   "users": [
     {
       "username": "admin",
@@ -4087,6 +4087,18 @@
     "PRODUCTION": [],
     "INDENTS_ISSUE": [],
     "CHILLER": [
+      {
+        "id": 1798519108202,
+        "date": "2026-12-29",
+        "unit": "CHILLER - 20 BS10 TAPE ROOF [UK/PPL/UTI/CH - 20 - BS10]",
+        "supplyTemp": 13.5,
+        "returnTemp": 8.1,
+        "amps": "",
+        "remarks": "",
+        "extraFields": [],
+        "submittedBy": "hvac",
+        "submittedAt": "2026-12-29T04:38:28.202Z"
+      },
       {
         "id": 1798518006742,
         "date": "2026-12-29",
