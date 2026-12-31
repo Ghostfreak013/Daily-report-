@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-31T03:58:36.745Z",
-  "updatedBy": "tfh",
+  "updatedAt": "2026-12-31T04:40:34.921Z",
+  "updatedBy": "comp",
   "users": [
     {
       "username": "admin",
@@ -702,6 +702,60 @@
   ],
   "data": {
     "COMPRESSOR": [
+      {
+        "id": 1798692033463,
+        "date": "2026-12-31",
+        "submittedBy": "comp",
+        "submittedAt": "2026-12-31T04:40:33.463Z",
+        "readings": {
+          "comp1": {
+            "total": 8634,
+            "load": 8339,
+            "kwh": 0
+          },
+          "comp2": {
+            "total": 5597,
+            "load": 99811,
+            "kwh": 42335
+          },
+          "comp3": {
+            "total": 83253,
+            "load": 54790,
+            "kwh": 62505
+          },
+          "comp4": {
+            "total": 65863,
+            "load": 44828,
+            "kwh": 99989
+          },
+          "comp5": {
+            "total": 29.14,
+            "load": 27.37,
+            "kwh": 86685
+          },
+          "comp6": {
+            "total": 25817,
+            "load": 0,
+            "kwh": 34790
+          },
+          "comp7": {
+            "total": 42.57,
+            "load": 39.61,
+            "kwh": 51443
+          },
+          "comp8": {
+            "total": 74248,
+            "load": 61275,
+            "kwh": 56676
+          },
+          "comp9": {
+            "total": 4068,
+            "load": 3749,
+            "kwh": 39713
+          }
+        },
+        "extraFields": []
+      },
       {
         "id": 1798605490282,
         "date": "2026-12-30",
