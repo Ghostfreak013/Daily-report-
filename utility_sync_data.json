@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T04:04:52.748Z",
+  "updatedAt": "2027-01-01T04:05:47.425Z",
   "updatedBy": "tfh",
   "users": [
     {
@@ -1965,6 +1965,57 @@
       }
     ],
     "TFH_HUSK": [
+      {
+        "id": 1798776345889,
+        "date": "2027-01-01",
+        "tfh1": 0,
+        "tfh2": 9000,
+        "tfh3": 0,
+        "tfh4": 22000,
+        "expTank": 60,
+        "total": 31000,
+        "tfhDetails": {
+          "tfh1": {
+            "husk": 0,
+            "inTemp": 0,
+            "outTemp": 0,
+            "deltaT": 0,
+            "efficiency": "",
+            "flow": 124,
+            "runHrs": 24
+          },
+          "tfh2": {
+            "husk": 9000,
+            "inTemp": 230,
+            "outTemp": 254,
+            "deltaT": 24,
+            "efficiency": 121.3,
+            "flow": 124,
+            "runHrs": 24
+          },
+          "tfh3": {
+            "husk": 0,
+            "inTemp": 0,
+            "outTemp": 0,
+            "deltaT": 0,
+            "efficiency": "",
+            "flow": 180,
+            "runHrs": 24
+          },
+          "tfh4": {
+            "husk": 22000,
+            "inTemp": 232,
+            "outTemp": 252,
+            "deltaT": 20,
+            "efficiency": 93.3,
+            "flow": 280,
+            "runHrs": 24
+          }
+        },
+        "extraFields": [],
+        "submittedBy": "tfh",
+        "submittedAt": "2027-01-01T04:05:45.889Z"
+      },
       {
         "id": 1798776084736,
         "date": "2027-01-01",
