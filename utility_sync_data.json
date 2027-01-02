@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-02T05:31:59.407Z",
+  "updatedAt": "2027-01-02T05:32:25.607Z",
   "updatedBy": "hvac",
   "users": [
     {
@@ -4726,6 +4726,18 @@
     "PRODUCTION": [],
     "INDENTS_ISSUE": [],
     "CHILLER": [
+      {
+        "id": 1798867944400,
+        "date": "2027-01-02",
+        "unit": "CHILLER - 14 BK8 (PANEL ROOM) [UK/PPL/UTI/CH - 14 - BK8]",
+        "supplyTemp": 16.6,
+        "returnTemp": "",
+        "amps": "",
+        "remarks": "466.15",
+        "extraFields": [],
+        "submittedBy": "hvac",
+        "submittedAt": "2027-01-02T05:32:24.400Z"
+      },
       {
         "id": 1798867917776,
         "date": "2027-01-02",
