@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2027-01-02T03:46:20.278Z",
-  "updatedBy": "tfh",
+  "updatedAt": "2027-01-02T05:08:49.442Z",
+  "updatedBy": "hvac",
   "users": [
     {
       "username": "admin",
@@ -4726,6 +4726,18 @@
     "PRODUCTION": [],
     "INDENTS_ISSUE": [],
     "CHILLER": [
+      {
+        "id": 1798866528473,
+        "date": "2027-01-02",
+        "unit": "CHILLER - 5 BK2 CAL 2 PANEL AHU [UK/PPL/UTI/CH - 5 - BK2]",
+        "supplyTemp": "",
+        "returnTemp": "",
+        "amps": "",
+        "remarks": "Off",
+        "extraFields": [],
+        "submittedBy": "hvac",
+        "submittedAt": "2027-01-02T05:08:48.473Z"
+      },
       {
         "id": 1798861306193,
         "date": "2027-01-02",
